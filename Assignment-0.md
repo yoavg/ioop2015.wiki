@@ -40,6 +40,7 @@ public class HelloWorld {
 3. Compile the program using: `javac HelloWorld.java`
 4. Verify that a corresponding `HelloWorld.class` file is created.
 5. Run the compiled program: `java HelloWorld`
+
 You should see the output
 ```
 Hi
