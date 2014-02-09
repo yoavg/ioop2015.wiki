@@ -99,3 +99,33 @@ You can use your code using our provided [GeometryTester](TODO) class.
 
 ## Part 2: GUI and Bouncing Balls
 
+In this part, we provide you with some code (the `GUI` class) that handles drawing graphics to a window.
+You do not need to understand how the GUI class works, but you do need to understand how to use it.
+
+Here is a simple program that uses the GUI class:
+```java
+import java.util.Random;
+
+public class SimpleGuiExample {
+  
+  public void drawRandomCircles() {
+    Random rand = new Random(); // create a random-number generator
+    // Create a window with the title "Random Circles Example"
+    // which is 400 pixels wide and 300 pixels high. 
+    GUI gui = new GUI("Random Circles Example", 400, 300);
+    while (true) {
+       Graphics g = gui.getPaintingArea();
+       int x = rand.nextInt(400) + 1; // get integer in range 1-400
+       int y = rand.nextInt(300) + 1; // get integer in range 1-300
+       int r = 5*(rand.nextInt(4) + 1); // get integer in 5,10,15,20
+        
+       g.drawCircle
+    }   
+  }
+  
+  public static void main(String[] args) {
+     SimpleGuiExample example = new SimpleGuiExample();
+     example.drawRandomCircles();
+  }
+}
+```
