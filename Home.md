@@ -10,3 +10,7 @@ Chen Hajaj
 ### About
 
 This course intends to teach the basic of object-oriented programming, through programming in the Java programming language.
+
+[[Lectures]]
+[[Practical Sessions]]
+[[Assignments]]
