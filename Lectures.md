@@ -1,1 +1,1 @@
-* [[Lecture 1]](../file1)
+* [[Lecture 1]](http://www.google.com)
