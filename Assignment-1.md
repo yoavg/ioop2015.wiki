@@ -47,7 +47,7 @@ public static int max(int[] numbers);
 public static float avg(int[] numbers);
 ```
 
-### Sorting
+### 3. Sorting
 
 Write a program called Sort that will take a sorting order followed by a list of numbers from the commandline and print out the sorted list of numbers:
 
