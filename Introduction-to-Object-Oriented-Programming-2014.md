@@ -1,4 +1,3 @@
-# Introduction to Object Oriented Programming 2014
 ### Bar Ilan University
 
 **Instructor**: Dr. Yoav Goldberg
@@ -11,6 +10,7 @@ Chen Hajaj
 
 This course intends to teach the basic of object-oriented programming, through programming in the Java programming language.
 
+### Course Material
 * [[Lectures]]
 * [[Practical Sessions]]
 * [[Assignments]]
