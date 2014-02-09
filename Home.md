@@ -1,1 +1,12 @@
-Welcome to the ioop2014 wiki!
+# Introduction to Object Oriented Programming 2014
+### Bar Ilan University
+
+**Instructor**: Dr. Yoav Goldberg
+
+**TAs**:<br> 
+Micah Shlain<br>
+Chen Hajaj
+
+### About
+
+This course intends to teach the basic of object-oriented programming, through programming in the Java programming language.
