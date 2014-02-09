@@ -1,1 +1,1 @@
-* [[Lecture 1]](repo)
+* [[Lecture 1]](../file1)
