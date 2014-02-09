@@ -62,7 +62,7 @@ here, `asc` means ascending order and `desc` means descending order.
 
 **Note:** string comparison is performed using the the `.equals()` method of String:
 ```java
-String s = "hello"
+String s = "hello";
 if (s.equals("hello")) {
    // do something
 } 
