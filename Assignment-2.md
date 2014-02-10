@@ -1,4 +1,4 @@
-## Assignment 2 - Objects, Geometry and Bouncing Balls
+## Assignment 2 - Objects, Geometry and Abstract Art
 
 In this assignment you will start working with **Objects**. You will define **Classes** and instantiate objects of those classes.  The code in this assignment will be used in later assignments.
 
