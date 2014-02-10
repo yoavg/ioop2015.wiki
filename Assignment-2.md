@@ -28,6 +28,12 @@ public class Point {
 }
 ```
 
+Remember that the distance between two points `(x1,y1)` and `(x2,y2)` is the square root of:
+`((x1-x2)*(x1-x2))+((y1-y2)*(y1-y2))`. You can use the `Math.sqrt` method to get the square root of a number in Java:
+```java
+double root_of_13 = Math.sqrt(13);
+```
+
 ### 1.2 Line
 
 A line (actually a line-segment) connects two points -- a start point and an end point.
