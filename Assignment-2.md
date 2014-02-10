@@ -164,3 +164,5 @@ Hints:
 * You can draw lines with the `drawSurface.drawLine(x1,y1,x2,y2)` method.
 * Use the Point, Line and Rectangle classes from the previous part.
 * You probably want to keep arrays of the previously drawn lines and rectangles.
+* You may find it helpful to define and use helper methods such as `Rectangle generateRandomRectangle()`
+  and `void drawRectangle(Rectangle r, DrawSurface d)`.
