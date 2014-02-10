@@ -123,3 +123,7 @@ Each ball will start in a random location on the screen. Each ball will start wi
 Each ball will change direction when hitting the window border.
 
 Notice that the number of balls is not fixed -- use an array to store the balls.
+
+### Task 4: Composite Balls
+
+### Task 5? Gravity??
