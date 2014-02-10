@@ -47,7 +47,7 @@ public class BallsTest1 {
       b2.drawOn(d);
       b3.drawOn(d);
 
-      gui.show();
+      gui.show(d);
    }
 }
 ```
