@@ -17,14 +17,14 @@ A point has an `x` and a `y` value, and can measure the distance to other points
 ```java
 public class Point {
    // constructor
-   public Point(float x, float y) { }
+   public Point(double x, double y) { }
  
    // distance -- return the distance of this point to the other point
-   public float distance(Point other) { }
+   public double distance(Point other) { }
 
    // Return the x and y values of this point
-   public float getX() { }
-   public float getY() { }
+   public double getX() { }
+   public double getY() { }
 }
 ```
 
@@ -43,10 +43,10 @@ Lines have lengths, and may intersect with other lines.
 public class Line {
    // constructors
    public Line(Point start, Point end) { }
-   public Line(float x1, float y1, float x2, float y2) { }
+   public Line(double x1, double y1, double x2, double y2) { }
    
    // Return the length of the line
-   public float length() { }
+   public double length() { }
 
    // Returns the middle point of the line
    public Point middle() { }
@@ -87,6 +87,9 @@ public class Rectangle {
   public Point getLowerLeft() { }
   public Point getUpperRight() { }
   public Point getLowerRight() { }
+
+  public double getWidth() { }
+  public double getHeight() { }
 
   // Return the lines that the rectangle is made of
   public Line[] getLines() { }
