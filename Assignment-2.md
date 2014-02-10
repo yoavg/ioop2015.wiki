@@ -112,28 +112,55 @@ You do not need to understand how the GUI class works, but you do need to unders
 
 Here is a simple program that uses the GUI class:
 ```java
+import biuoop.GUI2; 
+import biuoop.DrawSurface;
+
 import java.util.Random;
+import java.awt.Color;
 
 public class SimpleGuiExample {
-  
-  public void drawRandomCircles() {
+
+  public void drawRandomCirclesAndRectangles() {
     Random rand = new Random(); // create a random-number generator
     // Create a window with the title "Random Circles Example"
     // which is 400 pixels wide and 300 pixels high. 
-    GUI gui = new GUI("Random Circles Example", 400, 300);
-    while (true) {
-       Graphics g = gui.getPaintingArea();
+    GUI2 gui = new GUI2("Random Circles Example", 400, 300);
+    DrawSurface d = gui.getDrawSurface();
+    for (int i = 0; i < 10; ++i) {
        int x = rand.nextInt(400) + 1; // get integer in range 1-400
        int y = rand.nextInt(300) + 1; // get integer in range 1-300
        int r = 5*(rand.nextInt(4) + 1); // get integer in 5,10,15,20
-        
-       g.drawCircle
+       d.setColor(Color.RED);
+       d.fillCircle(x,y,r);
+
+       int x1 = rand.nextInt(400) + 1; // get integer in range 1-400
+       int y1 = rand.nextInt(300) + 1; // get integer in range 1-300
+       int w = rand.nextInt(100) + 1;
+       int h = rand.nextInt(100) + 1;
+       d.setColor(Color.BLACK);
+       d.drawRectangle(x1,y1,w,h);
     }   
+    gui.show(d);
   }
-  
+
   public static void main(String[] args) {
      SimpleGuiExample example = new SimpleGuiExample();
-     example.drawRandomCircles();
+     example.drawRandomCirclesAndRectangles();
   }
 }
 ```
+
+Your goal is to use the GUI class to generate random pictures like the following:
+
+@@@@
+
+In this image, we have 10 lines and 10 rectangles. The lines and rectangles are drawn
+in black, while the intersection points between lines and rectangles are drawn in red
+(the intersection points are filled circles with a radius of 4). 
+
+Modify the example code above to generate pictures such as this one.
+
+Hints:
+* You can draw lines with the `drawSurface.drawLine(x1,y1,x2,y2)` method.
+* Use the Point, Line and Rectangle classes from the previous part.
+* You probably want to keep arrays of the previously drawn lines and rectangles.
