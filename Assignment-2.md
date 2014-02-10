@@ -163,7 +163,7 @@ The `-cp` switch is the *class-path*, it tells java to look for classes also in 
 
 Your goal is to use the GUI class to generate random pictures like the following:
 
-![recs_and_lines](recs_and_lines.png)
+![recs_and_lines](images/recs_and_lines.png)
 
 In this image, we have 10 lines and 10 rectangles. The lines and rectangles are drawn
 in black, while the intersection points between lines and rectangles are drawn in red
