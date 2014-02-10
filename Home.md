@@ -15,3 +15,8 @@ This course intends to teach the basic of object-oriented programming, through p
 * [[Lectures]]
 * [[Practical Sessions]]
 * [[Assignments]]
+
+### Optional Reading
+
+* [The Java Train / Tutorials](http://docs.oracle.com/javase/tutorial/reallybigindex.html)
+* [Java Language Specification](materials/jls7.pdf)
