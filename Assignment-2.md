@@ -151,7 +151,7 @@ public class SimpleGuiExample {
   }
 }
 ```
-This code is using [packages](UsingPackages). It particular, it is using the `biuoop` package which we provide, as well as classes from the `java.util.` and `java.awt` packages which are part of the java runtime environment (and are always available).
+This code is using [packages](UsingPackages). In particular, it is using the `biuoop` package which we provide, as well as classes from the `java.util.` and `java.awt` packages which are part of the java runtime environment (and are always available).
 
 The `GUI2` and `DrawSurface` classes belong to the biuoop package, which are defined in the [biuoop.jar](TODO) file. In order to use this code, java needs to know where to look for it. After you download the `biuoop.jar` file and put it in the directory of the `SimpleGuiExample.java` file,
 Compile and run the code using:
