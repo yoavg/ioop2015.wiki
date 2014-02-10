@@ -1,6 +1,8 @@
-## Assignment 2 - Objects, Geometry and Abstract Art
+## Objects, Geometry and Abstract Art
 
 In this assignment you will start working with **Objects**. You will define **Classes** and instantiate objects of those classes.  The code in this assignment will be used in later assignments.
+
+See here for information about working with multiple classes: [[MultFiles]]
 
 ## Part 1: Geometry
 
@@ -149,8 +151,7 @@ public class SimpleGuiExample {
   }
 }
 ```
-
-@@@ explanation of the GUI class / above code@@@
+This code is using [packages](UsingPackages). It particular, it is using the `biuoop` package which we provide, as well as classes from the `java.util.` and `java.awt` packages which are part of the java runtime environment (and are always available).
 
 The `GUI2` and `DrawSurface` classes belong to the biuoop package, which are defined in the [biuoop.jar](TODO) file. In order to use this code, java needs to know where to look for it. After you download the `biuoop.jar` file and put it in the directory of the `SimpleGuiExample.java` file,
 Compile and run the code using:
@@ -160,6 +161,12 @@ Compile and run the code using:
 ```
 The `-cp` switch is the *class-path*, it tells java to look for classes also in the biuoop.jar file.
 
+Make sure you were able to compile and run this code before you proceed.
+
+### Explaining the code example
+TODO @@@ GUI2, DrawSurface, Random, Color, show() @@@
+
+### Your Task
 
 Your goal is to use the GUI class to generate random pictures like the following:
 
