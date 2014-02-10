@@ -105,7 +105,7 @@ public class Rectangle {
 ### Testing your code
 You can use your code using our provided [GeometryTester](TODO) class.
 
-## Part 2: GUI and Bouncing Balls
+## Part 2: GUI and Abstract Art
 
 In this part, we provide you with some code (the `GUI` class) that handles drawing graphics to a window.
 You do not need to understand how the GUI class works, but you do need to understand how to use it.
@@ -150,6 +150,17 @@ public class SimpleGuiExample {
 }
 ```
 
+@@@ explanation of the GUI class / above code@@@
+
+The `GUI2` and `DrawSurface` classes belong to the biuoop package, which are defined in the [biuoop.jar](TODO) file. In order to use this code, java needs to know where to look for it. After you download the `biuoop.jar` file and put it in the directory of the `SimpleGuiExample.java` file,
+Compile and run the code using:
+```bash
+> javac -cp biuoop.jar SimpleGuiExample.java
+> java -cp biuoop.jar SimpleGuiExample
+```
+The `-cp` switch is the *class-path*, it tells java to look for classes also in the biuoop.jar file.
+
+
 Your goal is to use the GUI class to generate random pictures like the following:
 
 @@@@
@@ -166,3 +177,5 @@ Hints:
 * You probably want to keep arrays of the previously drawn lines and rectangles.
 * You may find it helpful to define and use helper methods such as `Rectangle generateRandomRectangle()`
   and `void drawRectangle(Rectangle r, DrawSurface d)`.
+
+If your intersection points are not correct, you may want to debug the Line and Rectangle classes some more!
