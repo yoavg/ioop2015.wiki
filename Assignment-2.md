@@ -61,8 +61,7 @@ public class Line {
 ```
 
 The `intersectionWith(Line other)` method is a bit complicated.
-
-@@ TODO
+You can find some hints about how to calculate the intersection between two line segments [here](http://community.topcoder.com/tc?module=Static&d1=tutorials&d2=geometry2).
 
 ### 1.3 Rectangles
 
