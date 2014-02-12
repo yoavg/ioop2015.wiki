@@ -130,7 +130,7 @@ TODO @@@ GUI2, DrawSurface, Random, Color, show() @@@
 
 Your goal is to use the GUI class to generate random pictures like the following:
 
-![lines intersection](images/lines_intersection.png)
+![lines intersection](images/lines_intersections.png)
 
 In this image, we have 10 lines, drawn in black. The middle point in each line is indicated in blue,
 while the intersection points between the lines are indicated in red (the points are filled circles
