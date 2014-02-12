@@ -1,4 +1,4 @@
-## Objects, Geometry and Abstract Art
+## Objects, Geometry, Abstract Art and Bouncing Balls
 
 In this assignment you will start working with **Objects**. You will define **Classes** and instantiate objects of those classes.  The code in this assignment will be used in later assignments.
 
@@ -71,39 +71,6 @@ public class Line {
 The `intersectionWith(Line other)` method is a bit complicated.
 You can find some hints about how to calculate the intersection between two line segments [here](http://community.topcoder.com/tc?module=Static&d1=tutorials&d2=geometry2).
 
-### 1.3 Rectangles
-
-We deal only with rectangles which are parallel to the axes. Such rectangles can be defined either by the two points of the upper-left and lower-right corners, or by the upper-left corner, a width and a height.
-Rectangles may intersect with lines and with other rectangles.
-
-When implementing rectangles, try to re-use your implementation of Line.
-
-```java
-public class Rectangle {
-  // constructors
-  public Rectangle(Point upleft, Point lowright) { }
-  public Rectangle(Point upleft, int width, int height) { }
-
-  // accessors
-  public Point getUpperLeft() { }
-  public Point getLowerLeft() { }
-  public Point getUpperRight() { }
-  public Point getLowerRight() { }
-
-  public double getWidth() { }
-  public double getHeight() { }
-
-  // Return the lines that the rectangle is made of
-  public Line[] getLines() { }
-
-  // Intersection with lines
-  public Point[] allIntersectionsWith(Line line) { }
-
-  // Intersection with other rectangle
-  public Point[] allInterscectionsWith(Rectangle rec) { }
-} 
-```
-
 ### Testing your code
 You can use your code using our provided [GeometryTester](TODO) class.
 
@@ -122,7 +89,7 @@ import java.awt.Color;
 
 public class SimpleGuiExample {
 
-  public void drawRandomCirclesAndRectangles() {
+  public void drawRandomCircles() {
     Random rand = new Random(); // create a random-number generator
     // Create a window with the title "Random Circles Example"
     // which is 400 pixels wide and 300 pixels high. 
@@ -134,20 +101,13 @@ public class SimpleGuiExample {
        int r = 5*(rand.nextInt(4) + 1); // get integer in 5,10,15,20
        d.setColor(Color.RED);
        d.fillCircle(x,y,r);
-
-       int x1 = rand.nextInt(400) + 1; // get integer in range 1-400
-       int y1 = rand.nextInt(300) + 1; // get integer in range 1-300
-       int w = rand.nextInt(100) + 1;
-       int h = rand.nextInt(100) + 1;
-       d.setColor(Color.BLACK);
-       d.drawRectangle(x1,y1,w,h);
     }   
     gui.show(d);
   }
 
   public static void main(String[] args) {
      SimpleGuiExample example = new SimpleGuiExample();
-     example.drawRandomCirclesAndRectangles();
+     example.drawRandomCircles();
   }
 }
 ```
@@ -170,19 +130,145 @@ TODO @@@ GUI2, DrawSurface, Random, Color, show() @@@
 
 Your goal is to use the GUI class to generate random pictures like the following:
 
-![recs_and_lines](images/recs_and_lines.png)
+![lines intersection](images/lines_intersection.png)
 
-In this image, we have 10 lines and 10 rectangles. The lines and rectangles are drawn
-in black, while the intersection points between lines and rectangles are drawn in red
-(the intersection points are filled circles with a radius of 4). 
+In this image, we have 10 lines, drawn in black. The middle point in each line is indicated in blue,
+while the intersection points between the lines are indicated in red (the points are filled circles
+with a radius of 3).
 
 Modify the example code above to generate pictures such as this one.
 
 Hints:
 * You can draw lines with the `drawSurface.drawLine(x1,y1,x2,y2)` method.
-* Use the Point, Line and Rectangle classes from the previous part.
-* You probably want to keep arrays of the previously drawn lines and rectangles.
-* You may find it helpful to define and use helper methods such as `Rectangle generateRandomRectangle()`
-  and `void drawRectangle(Rectangle r, DrawSurface d)`.
+* Use the Point and Line classes from the previous part.
+* You probably want to keep an array of the previously drawn lines.
+* You may find it helpful to define and use helper methods such as `Line generateRandomLine()`
+  and `void drawLine(Line l, DrawSurface d)`.
 
-If your intersection points are not correct, you may want to debug the Line and Rectangle classes some more!
+If your intersection points are not correct, you may want to debug the Line class some more!
+
+## Part 3: Animation and Bouncing Balls
+
+In this part, you will draw circles (balls) and move them across the screen.
+
+### Task 3.1: Static Balls which you can draw.
+
+Our main object will be a `Ball` (actually, a circle). Balls have size (radius), color, and location (a `Point`). Balls also know how to draw themselves on a DrawSurface.
+
+You need to create a `Ball` class, with at least the following methods:
+
+```java
+public class Ball {
+   // constructor
+   public Ball(Point center, int r, java.awt.Color color);
+
+   // accessors
+   public int getX();
+   public int getY();
+   public int getSize();
+   public java.awt.Color getColor();
+
+   // draw the ball on the given DrawSurface
+   public void drawOn(DrawSurface surface);
+}
+```
+
+Test your code with the following program, which will create 3 balls and show them on the screen.
+```java
+import biuoop.GUI2;
+import biuoop.DrawSurface;
+
+public class BallsTest1 {
+   public static void main(String[] args) {
+      GUI2 gui = new GUI2("Balls Test 1", 400, 400);
+      DrawSurface d = gui.getDrawSurface();
+      
+      Ball b1 = new Ball(100,100,30,java.awt.Color.RED);
+      Ball b2 = new Ball(100,150,10,java.awt.Color.BLUE);
+      Ball b3 = new Ball(80,249,50,java.awt.Color.GREEN);
+
+      b1.drawOn(d);
+      b2.drawOn(d);
+      b3.drawOn(d);
+
+      gui.show(d);
+   }
+}
+```
+
+### Task 3.2: A simple animation loop with one ball
+
+Animation is achieved by drawing different pictures on the same area one after the other.
+Using our graphical package, we can do animation using a loop such as the following:
+```java
+      GUI2 gui = new GUI2("title",200,200);
+      java.util.Random rand = new java.util.Random();
+      while (true) {
+         DrawSurface d = gui.getDrawSurface();
+         Ball ball = new Ball(rand.nextInt(200), rand.nextInt(200), 30, java.awt.Color.BLACK);
+         ball.drawOn(d);
+         gui.show(d);
+         gui.sleepFor(50);  // wait for 50 milliseconds.
+      }
+```
+
+Put this into the main method of a class, compile, and run it.
+
+The loop creates an empty drawing surface, create a ball with a random location, draws it on the surface, shows the surface, waits for 50 milliseconds and so on.
+Assuming that creating the surface and displaying the ball take roughly zero time, sleeping for 50 milliseconds gets us about 20 frames per second. 
+
+The animation is not really good -- things seem to jump all over the place. The problem is that the different frames are not related to each other.
+
+Lets fix that and create an animation with a moving ball.  In order to do that, we need to give our ball some speed, so add the following methods to the `Ball` class:
+
+
+```java
+//@@ TODO write in terms of Point()!! (or remove point from interface)
+public void moveOneStep() {
+    this.x = x + this.getXSpeed();
+    this.y = y + this.getYSpeed();
+}
+
+public void setXSpeed(int dx);
+public void setYSpeed(int dy);
+public int getXSpeed();
+public int getYSpeed();
+```
+
+Now change the animation loop from above to:
+```java
+      GUI2 gui = new GUI2("title",200,200);
+      Ball ball = new Ball(0, 0, 30, java.awt.Color.BLACK);
+      ball.setXSpeed(2);
+      ball.setYSpeed(2);
+      while (true) {
+         ball.moveOneStep();
+         DrawSurface d = gui.getDrawSurface();
+         ball.drawOn(d);
+         gui.show(d);
+         gui.sleepFor(50);  // wait for 50 milliseconds.
+      }
+```
+
+This is much better!
+But the animation is over very quickly, because the ball goes outside of the screen.
+Change the updateOneStep() method so that the ball does not go outside of the screen -- when it hits the border to the left or to the right, it should change its horizontal direction, and when it hits the border on the top or the bottom, it should change its vertical direction. (Changing the horizontal direction can be achieved by setting the XSpeed to be -XSpeed).
+
+Create a class called `BouncingBallAnimation` with the main method that runs the bouncing ball animation.
+
+### Task 3.3: Multiple Balls
+
+One ball is nice, but a bit boring. We want to see many bouncing balls. In this task, you should create a program called `MultipleBouncingBallsAnimation`.
+This program is invoked from the commandline, and each argument is a size of a Ball:
+```bash
+> java MultipleBouncingBallsAnimation 12 2 3 4 2 9
+```
+
+This will create an animation with 6 balls, of sizes 12, 2, 3, 4, 2 and 9 respectively.
+Each ball will start in a random location on the screen. Each ball will start with a different speed -- we want larger balls to be slower (but balls above size 50 can all have the same slow speed).
+Each ball will change direction when hitting the window border.
+
+Notice that the number of balls is not fixed -- use an array to store the balls.
+
+### Task 3.4: Composite Balls
+??
