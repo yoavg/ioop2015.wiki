@@ -72,3 +72,13 @@ if (s.equals("goodbye")) {
 ```
 
 For sorting, you can use the [Bubble Sort](http://en.wikipedia.org/wiki/Bubble_sort) algorithm.
+
+## Submission Instructions
+
+Submit through the Submission System **TODO**
+
+Please follow the general [[Submission Instructions]] for the course.
+
+Make sure your code follows the [[CodingStyle]].
+
+You may ask questions on [piazza](https://piazza.com/class/hrjngguwqc3a6)
