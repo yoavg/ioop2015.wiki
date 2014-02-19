@@ -43,7 +43,7 @@ The `...` at the end indicate that you can add any number of java files. You can
 This small exercise will help you make sure you get checkstyle to work:
 
 * Download `checkstyle-5.7-all.jar` and `biuoop.xml` from above.
-* Download the following code file (FailingCheckstyleCode.java)[data/checkstyle/FailingCheckstyleCode.java] 
+* Download the following code file [FailingCheckstyleCode.java](data/checkstyle/FailingCheckstyleCode.java)
 
 Run the following command
 ```bash
