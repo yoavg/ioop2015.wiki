@@ -1,4 +1,4 @@
-** These instructions are required for **all** the code you submit **
+**These instructions are required for **all** the code you submit**
 
 Please follow them completely, or we will not be able to grade you code, and you will receive a 0 grade for the assignment.
 
