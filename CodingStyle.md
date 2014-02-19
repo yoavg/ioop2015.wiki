@@ -1,4 +1,4 @@
-## Coding Style / Coding Conventions
+## Coding Conventions
 
 When working on a large project, especially when the code is shared by many people, it is important to conform to a unified and consistent coding style.
 
