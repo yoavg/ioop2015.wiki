@@ -22,7 +22,7 @@ Please make sure to fix such errors *BEFORE* submitting the code.
 
 Download the files:
 * [checkstyle-5.7-all.jar](data/checkstyle/checkstyle-5.7-all.jar) 
-* [biuoop.xml](data/checktyle/biuoop.xml)
+* [biuoop.xml](data/checkstyle/biuoop.xml)
 
 The first file is the checkstyle software, the second is the configuration file we provide, specifying the coding convention we require.
 You can have a look at the content of `biuoop.xml` if you are interested.
