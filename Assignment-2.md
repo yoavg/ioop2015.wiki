@@ -89,7 +89,7 @@ You do not need to understand how the GUI class works, but you do need to unders
 
 Here is a simple program that uses the GUI class:
 ```java
-import biuoop.GUI2; 
+import biuoop.GUI; 
 import biuoop.DrawSurface;
 
 import java.util.Random;
@@ -101,7 +101,7 @@ public class SimpleGuiExample {
     Random rand = new Random(); // create a random-number generator
     // Create a window with the title "Random Circles Example"
     // which is 400 pixels wide and 300 pixels high. 
-    GUI2 gui = new GUI2("Random Circles Example", 400, 300);
+    GUI2 gui = new GUI("Random Circles Example", 400, 300);
     DrawSurface d = gui.getDrawSurface();
     for (int i = 0; i < 10; ++i) {
        int x = rand.nextInt(400) + 1; // get integer in range 1-400
@@ -121,7 +121,7 @@ public class SimpleGuiExample {
 ```
 This code is using [packages](UsingPackages). In particular, it is using the `biuoop` package which we provide, as well as classes from the `java.util.` and `java.awt` packages which are part of the java runtime environment (and are always available).
 
-The `GUI2` and `DrawSurface` classes belong to the biuoop package, which are defined in the [biuoop.jar](TODO) file. In order to use this code, java needs to know where to look for it. After you download the `biuoop.jar` file and put it in the directory of the `SimpleGuiExample.java` file,
+The `GUI2` and `DrawSurface` classes belong to the `biuoop` package, which are defined in the [biuoop.jar](TODO) file. In order to use this code, java needs to know where to look for it. After you download the `biuoop.jar` file and put it in the directory of the `SimpleGuiExample.java` file,
 Compile and run the code using:
 ```bash
 > javac -cp biuoop.jar SimpleGuiExample.java
@@ -147,7 +147,7 @@ with a radius of 3).
 Modify the example code above to generate pictures such as this one.
 
 Hints:
-* You can draw lines with the `drawSurface.drawLine(x1,y1,x2,y2)` method.
+* You can draw lines with the `drawSurface.drawLine(x1, y1, x2, y2)` method.
 * Use the Point and Line classes from the previous part.
 * You probably want to keep an array of the previously drawn lines.
 * You may find it helpful to define and use helper methods such as `Line generateRandomLine()`
