@@ -8,7 +8,7 @@ See here for information about working with multiple classes: [[MultFiles]]
 
 The goal of this part is to develop a program to reason about points, lines, rectangles and their intersection.
 
-You will define three classes: `Point`, `Line`, `Rectangle`.
+You will define two classes: `Point`, `Line`.
 
 We suggest that you work incrementally -- whenever you complete a method, see that everything compiles and that the method works as expected.
 
