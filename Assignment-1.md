@@ -75,7 +75,7 @@ For sorting, you can use the [Bubble Sort](http://en.wikipedia.org/wiki/Bubble_s
 
 ## Submission Instructions
 
-Submit through the Submission System **TODO**
+Submit through the [Submission System](http://submit.cs.biu.ac.il)
 
 Please follow the general [[Submission Instructions]] for the course.
 
