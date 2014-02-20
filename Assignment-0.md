@@ -50,3 +50,6 @@ Hi
 Hi
 ```
 
+## Make sure you know about the Coding Style
+
+Read and follow the instructions in the [[CodingStyle]] page. 
