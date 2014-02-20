@@ -14,7 +14,7 @@ We suggest that you work incrementally -- whenever you complete a method, see th
 
 ### 1.1 Point
 
-A point has an `x` and a `y` value, and can measure the distance to other points.
+A point has an `x` and a `y` value, and can measure the distance to other points, and if its is equal to another point.
 
 ```java
 public class Point {
@@ -23,6 +23,9 @@ public class Point {
  
    // distance -- return the distance of this point to the other point
    public double distance(Point other) { }
+   
+   // equals -- return true is the points are equal, false otherwise
+   public boolean equals(Point other) { }
 
    // Return the x and y values of this point
    public double getX() { }
@@ -39,7 +42,8 @@ double root_of_13 = Math.sqrt(13);
 ### 1.2 Line
 
 A line (actually a line-segment) connects two points -- a start point and an end point.
-Lines have lengths, and may intersect with other lines.
+Lines have lengths, and may intersect with other lines. It can also tell if it is the same as another line
+segment.
 
 ```java
 public class Line {
@@ -65,6 +69,10 @@ public class Line {
    // Returns the intersection point if the lines intersect,
    // and null otherwise.
    public Point intersectionWith(Line other) { }
+
+   // equals -- return true is the lines are equal, false otherwise
+   public boolean equals(Line other) { }
+
 } 
 ```
 
