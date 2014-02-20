@@ -24,4 +24,4 @@ make run
 
 Note that `make` is not the preferred way to build java projects. We chose to use `make` because you are familiar with it from the intro course. The standard build tools for java are [ant](http://ant.apache.org/) and [maven](http://maven.apache.org/).
 
-Those of you who prefer to use `ant` or `maven` instead of `make` are allowed to do so. Just supply the appropriate build file, and make sure the above commands work if we replace `make` but `ant` or `maven`.  
+Those of you who prefer to use `ant` instead of `make` are encouraged to do so. Just supply the appropriate build file, and make sure the above commands work if we replace `make` with `ant`.
