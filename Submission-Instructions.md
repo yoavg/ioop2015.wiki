@@ -10,6 +10,7 @@ Please follow them completely, or we will not be able to grade you code, and you
    * `run` will run the main class
       * In case there are several tasks with runnable parts, you should have one target for each task, called runX or runX-Y where X and X-Y are the task numbers. For example `run2` or `run2-1`.
       * In case the task requires commandline parameters, your run target should supply parameters with reasonable values.  We may later run your code with other values.
+* We may ask you to call certain classes in certain names. Please do so.
 
 We should be able to run the following commands (on unix) to run your code:
 ```bash
