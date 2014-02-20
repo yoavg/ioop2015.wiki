@@ -2,6 +2,7 @@
 
 Please follow them completely, or we will not be able to grade you code, and you will receive a 0 grade for the assignment.
 
+* Use the [submit](http://submit.cs.biu.ac.il/) system.
 * All your code should reside in a single `.zip` file named `assN.zip` where `N` is the assignment number.
 * When the zip file is extracted, it should create a directory called `src`. All your other code should reside under the `src` directory. You can create other directories if you want.
 * The `src` directory should include a `makefile` with at least two targets:
@@ -19,6 +20,10 @@ make run
 ```
 
 **TIP** you may want to add a `check` target to your makefile, that will run [checkstyle](CodingStyle) on all your code, and verify that `make check` runs smoothly, before you submit.
+
+### An example
+
+Assuming we had assignment number 99, with two task: in task 1 your program was requested to print "Hello Task1", and in task 2 your program was requested to print "Hello Task2". Then the following file is a valid submission: [ass99.zip](data/ass99.zip)
 
 ### A note on build systems
 
