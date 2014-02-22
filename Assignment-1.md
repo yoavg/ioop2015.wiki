@@ -3,7 +3,7 @@
 In this assignment you will write a few simple java programs in a procedural (**not** Object Oriented) style.
 The purpose of this assignment is to refresh your memory on the *Intro to CS* course material, and get you up to speed with the basic java syntax.
 
-### 1. Factorial
+### Task 1: Factorial
 
 Write a program for calculating the factorial function. Your code should reside in a file named `Factorial.java`. The program will read a number `n` from the commandline, and will then calculate `n!` twice, once using a recursive definition, and once using an iterative procedure, and print out the result.
 
@@ -28,7 +28,7 @@ Note: you can convert a string to an integer using the following code:
 int n = Integer.parseInt("123");
 ```
 
-### 2. Arrays
+### Task 2: Arrays
 
 Write a program called DescribeNumbers that gets a list of numbers in the commandline, and prints their minimum, maximum, and average values.
 
@@ -47,7 +47,7 @@ public static int max(int[] numbers);
 public static float avg(int[] numbers);
 ```
 
-### 3. Sorting
+### Task 3: Sorting
 
 Write a program called Sort that will take a sorting order followed by a list of numbers from the commandline and print out the sorted list of numbers:
 
