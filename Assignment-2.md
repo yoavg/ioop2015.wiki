@@ -253,14 +253,14 @@ Next, we add `Velocity`, as well as the following methods, to the `Ball` class:
 
 
 ```java
-//@@ TODO write in terms of Point()!! (or remove point from interface)
-public void moveOneStep() {
-    this.point = this.velocity.applyToPoint(this.point);
-}
-
 public void setVelocity(Velocity v);
 public void setVelocity(double dx, double dy);
 public Velocity getVelocity();
+
+public void moveOneStep() {
+    this.point = this.getVelocity().applyToPoint(this.point);
+}
+
 ```
 
 
