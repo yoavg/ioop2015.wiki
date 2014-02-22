@@ -82,6 +82,11 @@ You can find some hints about how to calculate the intersection between two line
 ### Testing your code
 You can use your code using our provided [GeometryTester](code/ass2/GeometryTester.java) class.
 
+### What to submit?
+
+For this part, you need to submit the code for the `Point` and `Line` classes.
+You do not need to specify a `run` target in the makefile for this task.
+
 ## Part 2: GUI and Abstract Art
 
 In this part, we provide you with some code (the `GUI` class) that handles drawing graphics to a window.
@@ -155,6 +160,9 @@ Hints:
 
 If your intersection points are not correct, you may want to debug the Line class some more!
 
+### What to submit?
+For this task, you should include all the relevant classes. The `run2` target in the makefile should run the drawing code.
+
 ## Part 3: Animation and Bouncing Balls
 
 In this part, you will draw circles (balls) and move them across the screen.
@@ -227,28 +235,41 @@ Assuming that creating the surface and displaying the ball take roughly zero tim
 
 The animation is not really good -- things seem to jump all over the place. The problem is that the different frames are not related to each other.
 
-Lets fix that and create an animation with a moving ball.  In order to do that, we need to give our ball some speed, so add the following methods to the `Ball` class:
+Lets fix that and create an animation with a moving ball.  In order to do that, we need to give our ball some speed and direction. The first step would be to define a `[Velocity](http://en.wikipedia.org/wiki/Velocity)` class:
+
+```java
+// Velocity specifies the change in position on the `x` and the `y` axes.
+public class Velocity {
+   // constructor
+   public Velocity(double dx, double dy);
+
+   // Take a point with position (x,y) and return a new point
+   // with position (x+dx, y+dy)
+   public Point applyToPoint(Point p);
+}
+```
+
+Next, we add `Velocity`, as well as the following methods, to the `Ball` class:
 
 
 ```java
 //@@ TODO write in terms of Point()!! (or remove point from interface)
 public void moveOneStep() {
-    this.x = x + this.getXSpeed();
-    this.y = y + this.getYSpeed();
+    this.point = this.velocity.applyToPoint(this.point);
 }
 
-public void setXSpeed(int dx);
-public void setYSpeed(int dy);
-public int getXSpeed();
-public int getYSpeed();
+public void setVelocity(Velocity v);
+public void setVelocity(double dx, double dy);
+public Velocity getVelocity();
 ```
+
+
 
 Now change the animation loop from above to:
 ```java
       GUI2 gui = new GUI2("title",200,200);
       Ball ball = new Ball(0, 0, 30, java.awt.Color.BLACK);
-      ball.setXSpeed(2);
-      ball.setYSpeed(2);
+      ball.setVelocity(2, 2);
       while (true) {
          ball.moveOneStep();
          DrawSurface d = gui.getDrawSurface();
@@ -258,11 +279,31 @@ Now change the animation loop from above to:
       }
 ```
 
+(question: what happens if we do not invode setVelocity before the loop? make sure the program does not crash!)
+
 This is much better!
 But the animation is over very quickly, because the ball goes outside of the screen.
-Change the updateOneStep() method so that the ball does not go outside of the screen -- when it hits the border to the left or to the right, it should change its horizontal direction, and when it hits the border on the top or the bottom, it should change its vertical direction. (Changing the horizontal direction can be achieved by setting the XSpeed to be -XSpeed).
+Change the `moveOneStep()` method so that the ball does not go outside of the screen -- when it hits the border to the left or to the right, it should change its horizontal direction, and when it hits the border on the top or the bottom, it should change its vertical direction. (Changing the horizontal direction can be achieved by setting the velocity's `dx` to `-dx`).
 
 Create a class called `BouncingBallAnimation` with the main method that runs the bouncing ball animation.
+
+**Note** It might be convenient to specify the velocity in terms and `angle` and a `speed`, so instead of specifying dx=2, dy=0, you could specify `(90, 2)` meaning 2 units in the 90 degrees direction (assuming up is angle 0). This can be achieved by creating a new constructor to Velocity, taking an angle an a speed. The problem is that angle and speed are two doubles, and we already have a constructor taking two doubles (dx and dy). In order to solve this, we can create a static method (belonging to the Velocity class) that will create new instances for us, instead of the constructor:
+```java
+public class Velocity {
+   ...
+   public static Velocity fromAngleAndSpeed(double angle, double speed) {
+      double dx = ...;
+      double dy = ...;
+      return new Velocity(dx, dy);
+   }
+}
+```
+
+We can then use this method to create velocities:
+```
+Velocity v = Velocity.fromAngleAndSpeed(90, 2);
+ball.setVelocity(v);
+```
 
 ### Task 3.3: Multiple Balls
 
@@ -277,6 +318,8 @@ Each ball will start in a random location on the screen. Each ball will start wi
 Each ball will change direction when hitting the window border.
 
 Notice that the number of balls is not fixed -- use an array to store the balls.
+
+
 
 ### Task 3.4: Composite Balls
 ??
