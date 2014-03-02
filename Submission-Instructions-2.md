@@ -43,7 +43,9 @@ Note that `make` is not the preferred way to build java projects. We chose to us
 
 Those of you who prefer to use `ant` instead of `make` are encouraged to do so. Just supply the appropriate build file. Even if you do use `ant` you should also supply a makefile.
 The makefile will include:
+
 a) The `# id1 id2` and `# user1 user2` lines as described above.
+
 b) The `compile` and `run` targets as above, where each target will call the corresponding ant target, for example:
 ```makefile
 # 123898098 779878979
