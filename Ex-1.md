@@ -1,10 +1,11 @@
-## Excersice 1: Classes Objects
+## Exercise 1: Classes and Objects
 
-This Excersie is not mandatory. You do not need to submit it, and you will not be graded for it. However, you are encouraged to do it as we believe it will improve your understanding of the material.
+This Exercise is not mandatory. You do not need to submit it, and you will not be graded for it. However, you are encouraged to do it as we believe it will improve your understanding of the material.
 
 ### Estimating The Quality of the Monte-Carlo Estimation
 
 In the lectures, you saw a program that uses a Monte-Carlo method to estimate what $\pi$ is.
+The code is available [here](http://www.cs.biu.ac.il/~89-111/code/montecarlopi.zip)
 
 The estimation method relies on random numbers -- every time you run it, you the calculation is somewhat different.
 
@@ -17,9 +18,9 @@ Let's define the `spread` for a method if $k$ random points to be the difference
 Write a class, `MonteCarloSpreadEstimator`, whose job is to calculate the spread of the method when using 10, 100, 1000, 10000, 100000 and 1000000 random points.
 The output should be 6 lines, where each line lists the number of points and the spread achieved using this number of points.
 
-You should use the existing classes to do so. Notice how easy it is to use a class in a different context when the algorithm is insice an object method and not inside main!
+You should use the existing classes to do so. Notice how easy it is to use a class in a different context when the algorithm is inside an object method and not inside main!
 
 ### Task 2:
 
-Now, you should print in each output line not just the spread, but also the number of points that fell inside the circle.  Modiy the code to support this.
+Now, you should print in each output line not just the spread, but also the number of points that fell inside the circle.  Modify the code to support this.
 You may need to change some of the existing classes.
