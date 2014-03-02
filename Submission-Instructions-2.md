@@ -13,14 +13,6 @@ Please follow them completely, or we will not be able to grade you code, and you
       * In case the task requires commandline parameters, your run target should supply parameters with reasonable values.  We may later run your code with other values.
 * We may ask you to call certain classes in certain names. Please do so.
 
-**Pair submission**
-
-* The first line of the makefile should be `# id1 id2` where `id1` and `id2` are the ID-numbers of the submitting pair.
-* The second line of the makefile should be `# user1 user2` where `user1` and `user2` are the biu user names 
-of the submitting pair.
-* In the rare case you are submitting lone, use only one `id` and one `user`.
-* Make sure to have at least one space between the `#` and the `id` or `user`.
-
 
 We should be able to run the following commands (on unix) to run your code:
 ```bash
@@ -30,6 +22,16 @@ make run
 ```
 
 **TIP** you may want to add a `check` target to your makefile, that will run [checkstyle](CodingStyle) on all your code, and verify that `make check` runs smoothly, before you submit.
+
+**Pair submission**
+
+* The first line of the makefile should be `# id1 id2` where `id1` and `id2` are the ID-numbers of the submitting pair.
+* The second line of the makefile should be `# user1 user2` where `user1` and `user2` are the biu user names 
+of the submitting pair.
+* In the rare case you are submitting lone, use only one `id` and one `user`.
+* Make sure to have at least one space between the `#` and the `id` or `user`.
+
+
 
 ### An example
 
