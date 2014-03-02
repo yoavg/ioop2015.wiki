@@ -13,7 +13,7 @@ Please follow them completely, or we will not be able to grade you code, and you
       * In case the task requires commandline parameters, your run target should supply parameters with reasonable values.  We may later run your code with other values.
 * We may ask you to call certain classes in certain names. Please do so.
 
-** Pair submission **
+**Pair submission**
 
 * The first line of the makefile should be `# id1 id2` where `id1` and `id2` are the ID-numbers of the submitting pair.
 * The second line of the makefile should be `# user1 user2` where `user1` and `user2` are the biu user names 
