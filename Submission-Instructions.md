@@ -13,6 +13,7 @@ Please follow them completely, or we will not be able to grade you code, and you
       * In case the task requires commandline parameters, your run target should supply parameters with reasonable values.  We may later run your code with other values.
 * We may ask you to call certain classes in certain names. Please do so.
 
+
 We should be able to run the following commands (on unix) to run your code:
 ```bash
 unzip ass1.zip
@@ -22,6 +23,16 @@ make run
 
 **TIP** you may want to add a `check` target to your makefile, that will run [checkstyle](CodingStyle) on all your code, and verify that `make check` runs smoothly, before you submit.
 
+**Pair submission**
+
+* The first line of the makefile should be `# id1 id2` where `id1` and `id2` are the ID-numbers of the submitting pair.
+* The second line of the makefile should be `# user1 user2` where `user1` and `user2` are the biu user names 
+of the submitting pair.
+* In the rare case you are submitting lone, use only one `id` and one `user`.
+* Make sure to have at least one space between the `#` and the `id` or `user`.
+
+
+
 ### An example
 
 Assuming we had assignment number 99, with two task: in task 1 your program was requested to print "Hello Task1", and in task 2 your program was requested to print "Hello Task2". Then the following file is a valid submission: [ass99.zip](data/ass99.zip)
@@ -30,4 +41,20 @@ Assuming we had assignment number 99, with two task: in task 1 your program was 
 
 Note that `make` is not the preferred way to build java projects. We chose to use `make` because you are familiar with it from the intro course. The standard build tools for java are [ant](http://ant.apache.org/) and [maven](http://maven.apache.org/).
 
-Those of you who prefer to use `ant` instead of `make` are encouraged to do so. Just supply the appropriate build file, and make sure the above commands work if we replace `make` with `ant`.
+Those of you who prefer to use `ant` instead of `make` are encouraged to do so. Just supply the appropriate build file. Even if you do use `ant` you should also supply a makefile.
+The makefile will include:
+
+a) The `# id1 id2` and `# user1 user2` lines as described above.
+
+b) The `compile` and `run` targets as above, where each target will call the corresponding ant target, for example:
+```makefile
+# 123898098 779878979
+# user1 user2
+compile:
+   ant compile
+
+run1:
+   ant run1
+
+```
+
