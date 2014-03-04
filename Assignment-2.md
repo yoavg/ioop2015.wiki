@@ -126,7 +126,7 @@ public class SimpleGuiExample {
 ```
 This code is using [packages](UsingPackages). In particular, it is using the `biuoop` package which we provide, as well as classes from the `java.util.` and `java.awt` packages which are part of the java runtime environment (and are always available).
 
-The `GUI` and `DrawSurface` classes belong to the `biuoop` package, which are defined in the [biuoop.jar](TODO) file. In order to use this code, java needs to know where to look for it. After you download the `biuoop.jar` file and put it in the directory of the `SimpleGuiExample.java` file,
+The `GUI`, `DrawSurface` and `Sleeper` classes belong to the `biuoop` package, which are defined in the [biuoop.jar](TODO) file. In order to use this code, java needs to know where to look for it. After you download the `biuoop.jar` file and put it in the directory of the `SimpleGuiExample.java` file,
 Compile and run the code using:
 ```bash
 > javac -cp biuoop.jar SimpleGuiExample.java
@@ -146,6 +146,8 @@ See the `java.awt.Color` [documentation](http://docs.oracle.com/javase/6/docs/ap
 The `biuoop.GUI` and `biuoop.DrawSurface` classes are part of the `biuoop` package that we supply.
 Creating a new `GUI` object create a screen, with a title and dimensions.
 In order to draw on the screen, you ask the `GUI` object for a `DrawSurface`. The `DrawSurface` has several methods that you can use to draw lines, circles and so on.  Once you done drawing, you call the `show(DrawingSurface d)` method of the `GUI` object with your `DrawingSurface`, and the drawing is displayed on the screen.
+
+`Sleeper` is also a part of the `biuoop` package. This object allows us to halt the program execution for a specified number of milliseconds.
 
 For further details, see [the documentation for the biuoop package](http://TODO).
 
@@ -210,6 +212,7 @@ Test your code with the following program, which will create 3 balls and show th
 import biuoop.GUI;
 import biuoop.DrawSurface;
 
+
 public class BallsTest1 {
    public static void main(String[] args) {
       GUI gui = new GUI("Balls Test 1", 400, 400);
@@ -233,14 +236,15 @@ public class BallsTest1 {
 Animation is achieved by drawing different pictures on the same area one after the other.
 Using our graphical package, we can do animation using a loop such as the following:
 ```java
-      GUI2 gui = new GUI2("title",200,200);
+      GUI gui = new GUI("title",200,200);
+      biuoop.Sleeper sleeper = new biuoop.Sleeper();
       java.util.Random rand = new java.util.Random();
       while (true) {
          DrawSurface d = gui.getDrawSurface();
          Ball ball = new Ball(rand.nextInt(200), rand.nextInt(200), 30, java.awt.Color.BLACK);
          ball.drawOn(d);
          gui.show(d);
-         gui.sleepFor(50);  // wait for 50 milliseconds.
+         sleeper.sleepFor(50);  // wait for 50 milliseconds.
       }
 ```
 
@@ -284,6 +288,7 @@ public void moveOneStep() {
 Now change the animation loop from above to:
 ```java
       GUI gui = new GUI("title",200,200);
+      Sleeper sleeper = new Slepper();
       Ball ball = new Ball(0, 0, 30, java.awt.Color.BLACK);
       ball.setVelocity(2, 2);
       while (true) {
@@ -291,7 +296,7 @@ Now change the animation loop from above to:
          DrawSurface d = gui.getDrawSurface();
          ball.drawOn(d);
          gui.show(d);
-         gui.sleepFor(50);  // wait for 50 milliseconds.
+         sleeper.sleepFor(50);  // wait for 50 milliseconds.
       }
 ```
 
@@ -303,7 +308,7 @@ Change the `moveOneStep()` method so that the ball does not go outside of the sc
 
 Create a class called `BouncingBallAnimation` with the main method that runs the bouncing ball animation.
 
-**Note** It might be convenient to specify the velocity in terms and `angle` and a `speed`, so instead of specifying dx=2, dy=0, you could specify `(90, 2)` meaning 2 units in the 90 degrees direction (assuming up is angle 0). This can be achieved by creating a new constructor to Velocity, taking an angle an a speed. The problem is that angle and speed are two doubles, and we already have a constructor taking two doubles (dx and dy). In order to solve this, we can create a static method (belonging to the Velocity class) that will create new instances for us, instead of the constructor:
+**Note** It is convenient to specify the velocity in terms and `angle` and a `speed`, so instead of specifying dx=2, dy=0, you could specify `(90, 2)` meaning 2 units in the 90 degrees direction (assuming up is angle 0). This can be achieved by creating a new constructor to Velocity, taking an angle an a speed. The problem is that angle and speed are two doubles, and we already have a constructor taking two doubles (dx and dy). In order to solve this, we can create a static method (belonging to the Velocity class) that will create new instances for us, instead of the constructor:
 ```java
 public class Velocity {
    ...
@@ -321,9 +326,7 @@ Velocity v = Velocity.fromAngleAndSpeed(90, 2);
 ball.setVelocity(v);
 ```
 
-**You need to implement this method.**
-
-
+**This method is not a suggestion. You need to implement it.**
 
 ### Task 3.3: Multiple Balls
 
@@ -338,7 +341,3 @@ Each ball will start in a random location on the screen. Each ball will start wi
 Each ball will change direction when hitting the window border.
 
 Notice that the number of balls is not fixed -- use an array to store the balls.
-
-### TODO an extra task?
-Here we can have either a composite ball (created from several internal objects that move together)
-or we can have a "Statefull ball" ball that will change its appearance at each step in a cycle (from large-to-small-to-large, for example). Or do you think its too much?
