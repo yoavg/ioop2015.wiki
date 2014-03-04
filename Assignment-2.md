@@ -173,7 +173,8 @@ Hints:
 If your intersection points are not correct, you may want to debug the Line class some more!
 
 ### What to submit?
-For this task, you should include all the relevant classes. The `run2` target in the makefile should run the drawing code.
+For this task, you should include all the relevant classes. The `run2` target in the makefile should run the drawing code, which should reside in a class called `AbstractArtDrawing`.
+
 (all tasks, including this one, will be submitted in the same zip file)
 
 ## Part 3: Animation and Bouncing Balls
@@ -341,3 +342,18 @@ Each ball will start in a random location on the screen. Each ball will start wi
 Each ball will change direction when hitting the window border.
 
 Notice that the number of balls is not fixed -- use an array to store the balls.
+
+## Summary
+
+Your final submission should include (at least) the following classes, with at least the functionality and methods as described above.
+
+* Point
+* Line
+* AbstractArtDrawing
+* Ball
+* Velocity
+* BouncingBallAnimation
+* MultipleBouncingBallsAnimation
+
+You do not need to include the file biuoop.jar, and can assume it is available in the same directory as the makefile.
+
