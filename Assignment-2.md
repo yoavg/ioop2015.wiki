@@ -80,11 +80,11 @@ The `intersectionWith(Line other)` method is a bit complicated.
 You can find some hints about how to calculate the intersection between two line segments [here](http://community.topcoder.com/tc?module=Static&d1=tutorials&d2=geometry2).
 
 ### Testing your code
-You can use your code using our provided [GeometryTester](code/ass2/GeometryTester.java) class.
+You can perform some sanity-checks for your code using our provided [GeometryTester](code/ass2/GeometryTester.java) class.
 
 ### What to submit?
 
-For this part, you need to submit the code for the `Point` and `Line` classes.
+For this part, you need to submit the code for the `Point` and `Line` classes (any any additional classes you may write).
 You do not need to specify a `run` target in the makefile for this task.
 
 ## Part 2: GUI and Abstract Art
@@ -106,7 +106,7 @@ public class SimpleGuiExample {
     Random rand = new Random(); // create a random-number generator
     // Create a window with the title "Random Circles Example"
     // which is 400 pixels wide and 300 pixels high. 
-    GUI2 gui = new GUI("Random Circles Example", 400, 300);
+    GUI gui = new GUI("Random Circles Example", 400, 300);
     DrawSurface d = gui.getDrawSurface();
     for (int i = 0; i < 10; ++i) {
        int x = rand.nextInt(400) + 1; // get integer in range 1-400
@@ -126,7 +126,7 @@ public class SimpleGuiExample {
 ```
 This code is using [packages](UsingPackages). In particular, it is using the `biuoop` package which we provide, as well as classes from the `java.util.` and `java.awt` packages which are part of the java runtime environment (and are always available).
 
-The `GUI2` and `DrawSurface` classes belong to the `biuoop` package, which are defined in the [biuoop.jar](TODO) file. In order to use this code, java needs to know where to look for it. After you download the `biuoop.jar` file and put it in the directory of the `SimpleGuiExample.java` file,
+The `GUI` and `DrawSurface` classes belong to the `biuoop` package, which are defined in the [biuoop.jar](TODO) file. In order to use this code, java needs to know where to look for it. After you download the `biuoop.jar` file and put it in the directory of the `SimpleGuiExample.java` file,
 Compile and run the code using:
 ```bash
 > javac -cp biuoop.jar SimpleGuiExample.java
@@ -162,10 +162,16 @@ If your intersection points are not correct, you may want to debug the Line clas
 
 ### What to submit?
 For this task, you should include all the relevant classes. The `run2` target in the makefile should run the drawing code.
+(all tasks, including this one, will be submitted in the same zip file)
 
 ## Part 3: Animation and Bouncing Balls
 
-In this part, you will draw circles (balls) and move them across the screen.
+In this part, you will draw balls (which are circles) and move them across the screen.
+
+### What to submit?
+For this part, you need to include all the classes defined below.
+
+The target 'make run3.2' will run the 'BouncingBallAnimation' class, and 'make run3.3' will run the 'MultipleBouncingBallsAnimation' class.
 
 ### Task 3.1: Static Balls which you can draw.
 
@@ -191,12 +197,12 @@ public class Ball {
 
 Test your code with the following program, which will create 3 balls and show them on the screen.
 ```java
-import biuoop.GUI2;
+import biuoop.GUI;
 import biuoop.DrawSurface;
 
 public class BallsTest1 {
    public static void main(String[] args) {
-      GUI2 gui = new GUI2("Balls Test 1", 400, 400);
+      GUI gui = new GUI("Balls Test 1", 400, 400);
       DrawSurface d = gui.getDrawSurface();
       
       Ball b1 = new Ball(100,100,30,java.awt.Color.RED);
@@ -267,7 +273,7 @@ public void moveOneStep() {
 
 Now change the animation loop from above to:
 ```java
-      GUI2 gui = new GUI2("title",200,200);
+      GUI gui = new GUI("title",200,200);
       Ball ball = new Ball(0, 0, 30, java.awt.Color.BLACK);
       ball.setVelocity(2, 2);
       while (true) {
@@ -279,7 +285,7 @@ Now change the animation loop from above to:
       }
 ```
 
-(question: what happens if we do not invode setVelocity before the loop? make sure the program does not crash!)
+(question: what happens if we do not invoke setVelocity before the loop? make sure the program does not crash!)
 
 This is much better!
 But the animation is over very quickly, because the ball goes outside of the screen.
@@ -305,6 +311,10 @@ Velocity v = Velocity.fromAngleAndSpeed(90, 2);
 ball.setVelocity(v);
 ```
 
+**You need to implement this method.**
+
+
+
 ### Task 3.3: Multiple Balls
 
 One ball is nice, but a bit boring. We want to see many bouncing balls. In this task, you should create a program called `MultipleBouncingBallsAnimation`.
@@ -319,7 +329,6 @@ Each ball will change direction when hitting the window border.
 
 Notice that the number of balls is not fixed -- use an array to store the balls.
 
-
-
-### Task 3.4: Composite Balls
-??
+### TODO an extra task?
+Here we can have either a composite ball (created from several internal objects that move together)
+or we can have a "Statefull ball" ball that will change its appearance at each step in a cycle (from large-to-small-to-large, for example). Or do you think its too much?
