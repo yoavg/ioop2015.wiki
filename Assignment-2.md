@@ -137,7 +137,17 @@ The `-cp` switch is the *class-path*, it tells java to look for classes also in 
 Make sure you were able to compile and run this code before you proceed.
 
 ### Explaining the code example
-TODO @@@ GUI2, DrawSurface, Random, Color, show() @@@
+
+The `java.awt.Color` class is a part of the Java JDK, and is used to represent colors.
+In the example, we used a predefined color (`RED`), which is defined in a static field of the `java.awt.Color` class.
+ There are also constructors for creating colors based on proportions of red, green and blue components.
+See the `java.awt.Color` [documentation](http://docs.oracle.com/javase/6/docs/api/java/awt/Color.html) for further details.
+
+The `biuoop.GUI` and `biuoop.DrawSurface` classes are part of the `biuoop` package that we supply.
+Creating a new `GUI` object create a screen, with a title and dimensions.
+In order to draw on the screen, you ask the `GUI` object for a `DrawSurface`. The `DrawSurface` has several methods that you can use to draw lines, circles and so on.  Once you done drawing, you call the `show(DrawingSurface d)` method of the `GUI` object with your `DrawingSurface`, and the drawing is displayed on the screen.
+
+For further details, see [the documentation for the biuoop package](http://TODO).
 
 ### Your Task
 
