@@ -132,7 +132,7 @@ Compile and run the code using:
 > javac -cp biuoop.jar:. SimpleGuiExample.java
 > java -cp biuoop.jar:. SimpleGuiExample
 ```
-The `-cp` switch is the *class-path*, it tells java to look for classes also in the `biuoop.jar` file as well as in the current directory (`.`).
+The `-cp` switch is the *class-path*, it tells java to look for classes in the `biuoop.jar` file and in the current directory (`.`), instead of the default behavior which is to look for classes only in the current directory.
 
 > **Note**: In Windows, the separator in the `-cp` argument is `;` instead of `:`, so your lines should
 > look like: `java -cp biuoop.jar;. SimpleGuiExample` 
