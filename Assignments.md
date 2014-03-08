@@ -2,3 +2,4 @@
 * [[Assignment 0]]
 * [[Assignment 1]]
 * [[Exercise 1]]
+* [[Assignment 2]]
