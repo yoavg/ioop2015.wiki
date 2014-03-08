@@ -1,3 +1,5 @@
+Due Data: 23/3/2014, 23:59.
+
 ## Objects, Geometry, Abstract Art and Bouncing Balls
 
 In this assignment you will start working with **Objects**. You will define **Classes** and instantiate objects of those classes.  The code in this assignment will be used in later assignments.
