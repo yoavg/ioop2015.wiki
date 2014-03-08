@@ -346,6 +346,11 @@ Each ball will change direction when hitting the window border.
 
 Notice that the number of balls is not fixed -- use an array to store the balls.
 
+## A note on checkstyle
+
+For this assignment only, because you do not know better yet, it is OK to have the checkstyle error: 
+> Definition of 'equals()' without corresponding definition of 'hashCode()'.
+
 ## Summary
 
 Your final submission should include (at least) the following classes, with at least the functionality and methods as described above.
