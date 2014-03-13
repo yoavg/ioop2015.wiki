@@ -339,7 +339,7 @@ ball.setVelocity(v);
 One ball is nice, but a bit boring. We want to see many bouncing balls. In this task, you should create a program called `MultipleBouncingBallsAnimation`.
 This program is invoked from the commandline, and each argument is a size of a Ball:
 ```bash
-> java -cp biuoop.jar:. MultipleBouncingBallsAnimation 12 2 3 4 2 9
+> java -cp biuoop-1.0.jar:. MultipleBouncingBallsAnimation 12 2 3 4 2 9
 ```
 
 This will create an animation with 6 balls, of sizes 12, 2, 3, 4, 2 and 9 respectively.
