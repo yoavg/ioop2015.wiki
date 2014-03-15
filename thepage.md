@@ -19,3 +19,45 @@ In the previous assignment, your Ball bounced whenever it crossed the screen bou
 In this assignment, it should bounce whenever it hits a `Collidable` object, such
 as a Block or a Paddle (or the edges of the screen). In order to identify collisions,
 we will need a simple **collision-detection** algorithm.
+
+### A Rectangle Class
+
+The first step would be to create a `Rectangle` class, in addition to the `Point` and `Line` classes
+you already have.  Our Rectangles will all be aligned with the axes.
+
+The `Rectangle` class should have **at least** the following methods (you can add more, of course):
+
+```java
+class Rectangle {
+
+   // Create a new rectangle with location and width/height.
+   public Rectangle(Point upperLeft, double width, double height);
+
+   // Return a (possibly empty) List of intersection points
+   // with the specified line.
+   public java.util.List intersectionPoints(Line line);
+
+   // Return the width and height of the rectangle
+   public double getWidth();
+   public double getHeight();
+
+   // Returns the upper-left point of the rectangle.
+   public Point getUpperLeft();
+}
+```
+
+In addition, add the following method to `Line`:
+
+public class Line {
+
+   // If this line does not intersect with the rectangle, return null.
+   // Otherwise, return the closest intersection point to the
+   // start of the line.
+   public Point closestIntersectionToStartOfLine(Rectangle rect)
+}
+
+When creating `Rectangle` and implementing its method, keep in mind that
+you can use functionality created in the previous assignment to make your
+life easier.
+
+### 
