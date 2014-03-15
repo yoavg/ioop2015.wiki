@@ -62,4 +62,29 @@ When creating `Rectangle` and implementing its method, keep in mind that
 you can use functionality created in the previous assignment to make your
 life easier.
 
-### 
+### The Collidable interface
+
+The `Collidable` interface will be used by things that can be collided with.
+In this assignment, this means the `Block`s, the `Paddle` and the `Wall`s.
+What do we need to know about things we may collide with? First, we need to know
+their location and size (to know if we are colliding with it or not). Second, we need
+to know what happens when the collision occurs.
+In our world, everything that we can collide into is rectangular. Thus, the location
+and size will be specified using a Rectangle.
+The Collidable interface is the following:
+
+```java
+
+public interface Collidable {
+   // Return the "collision shape" of the object. 
+   public Rectangle getCollisionRectangle();
+
+   // Notify the object that we collided with it at collisionPoint with
+   // a given velocity.
+   // The return is the new velocity expected after the hit (based on
+   // the force the object inflicted on us). 
+   public Velocity hit(Point collisionPoint, Velocity currentVelocity);
+}
+```
+
+
