@@ -48,6 +48,7 @@ class Rectangle {
 
 In addition, add the following method to `Line`:
 
+```java
 public class Line {
 
    // If this line does not intersect with the rectangle, return null.
@@ -55,6 +56,7 @@ public class Line {
    // start of the line.
    public Point closestIntersectionToStartOfLine(Rectangle rect)
 }
+```
 
 When creating `Rectangle` and implementing its method, keep in mind that
 you can use functionality created in the previous assignment to make your
