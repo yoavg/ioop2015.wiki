@@ -150,3 +150,27 @@ ending where the velocity will take the ball if no collisions will occur).
 2.2.3) notify the hit object (using its hit() method) that a collision occurred.
 2.2.4) update the velocity to the new velocity returned by the hit() method. 
 ``` 
+
+### Does it work?
+
+This is a good location to set up a simple program to see if the collision
+mechanism and ball movement works! (of course, it would have been a good idea
+to perform some extra tests along the way as well...).
+
+We suggest that before proceeding, you create a simple main that does the following:
+* Create a `GUI`, a `Ball` and a few `Block`s.
+* Add the blocks to a GameEnvironment (make sure the Ball knows about this environment)
+* Create an animation loop that:
+ * draws the ball and the blocks to the screen (you may want to add a drawOn(DrawSurface d) method to Block, similar to the one you have for ball.
+ * move the ball
+
+You may want to have some very wide or tall blocks at the borders of your screen so that the ball does not fall off the borders. Make sure things behave as expected -- the ball should bounce to the correct direction whenever it hits any of the blocks.  The movement should look relatively smooth.
+
+## Part 2 -- the Sprite interface
+
+
+## Part 3 -- the Paddle
+
+## Part 4 -- putting it all together
+
+
