@@ -137,7 +137,9 @@ the obstacles in the game environment:
 
 Here is the movement algorithm the ball should follow (we assume that a ball hits a surface if its center hits a surface, and we assume the ball will be small enough for this to look good):
 ```
-1) compute the ball trajectory (the trajectory is "how the ball will move without any obstacles" -- its a line starting at current location, and ending where the velocity will take the ball if no collisions will occur).
+1) compute the ball trajectory (the trajectory is "how the ball will move
+ without any obstacles" -- its a line starting at current location, and 
+ending where the velocity will take the ball if no collisions will occur).
 
 2) Check (using the game environment) if moving on this trajectory will hit anything.
 
