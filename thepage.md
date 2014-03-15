@@ -87,4 +87,64 @@ public interface Collidable {
 }
 ```
 
+So we have an interface, but be cannot create objects out of it! We know that `Block` is going
+to be something we collide into, so let's start there.
+This will be a good time to implement a `Block` class implementing the `Collidable` interface.
+For now, it is enough to implement only these methods, we will add more methods later.
 
+### GameEnvironment
+
+During the game, there are going to be many objects a Ball can collide with. The `GameEnvironment`
+class will be a collection of such things.  The ball will know the game environment, and will
+use it to check for collisions and direct its movement.
+
+The GameEnvironment class should include the at least the following methods:
+
+```java
+public class GameEnvironment {
+
+   // add the given collidable to the environment.
+   public void addCollidable(Collidable c);
+
+   // remove the given collidable from the environment.
+   public void removeCollidable(Collidable c);
+
+   // Assume an object moving from line.start() to line.end().
+   // If this object will not collide with any of the collidables
+   // in this collection, return null. Else, return the information
+   // about the closest collision that is going to occur.
+   public CollisionInfo getClosestCollision(Line trajectory)
+
+}
+```
+
+The `CollisionInfo` class should hold the following information:
+```
+public class CollisionInfo {
+   // the point at which the collision occurs.
+   public Point collisionPoint();
+
+   // the collidable object involved in the collision.
+   public Collidable collisionObject();
+}
+```
+
+Finally, the Ball object should change such that its movement will be guided by
+the obstacles in the game environment:
+
+1. Change the Ball object to hold a reference to a GameEnvironment.
+2. The `moveOneStep()` method should change to support arbitrary collisions.
+
+Here is the movement algorithm the ball should follow (we assume that a ball hits a surface if its center hits a surface, and we assume the ball will be small enough for this to look good):
+```
+1) compute the ball trajectory (the trajectory is "how the ball will move without any obstacles" -- its a line starting at current location, and ending where the velocity will take the ball if no collisions will occur).
+
+2) Check (using the game environment) if moving on this trajectory will hit anything.
+
+2.1) If no, then move the ball to the end of the trajectory.
+
+2.2) Otherwise (there is a hit):
+2.2.2) move the ball to "almost" the hit point, but just slightly before it.
+2.2.3) notify the hit object (using its hit() method) that a collision occurred.
+2.2.4) update the velocity to the new velocity returned by the hit() method. 
+``` 
