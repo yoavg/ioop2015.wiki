@@ -232,14 +232,30 @@ The `initialize()` method is in charge of setting up the game -- creating
 the GUI, adding the blocks in a nice pattern, adding the ball (associating
 the ball with the GameEnvironment) and adding 
 any other game objects (such as the paddle). The `run()` method is the 
-animation loop, that will go over all the sprites, and for each one will
+animation loop, that will go over all the sprites, and
 call drawOn and timePassed on each of them.
 
-Let's discuss `initialize` for a while.
-Note that when we add a Ball is just a sprite, but a Block is both
+The `run()` method will be the similar to the game loop from before, but will
+use the sprites collection:
+```java
+public void run() {
+   //...
+   while (true) {
+      this.sprites.notifyAllTimePassed();
+      DrawSurface d = gui.getDrawSurface();
+      this.sprites.drawAllOn(d);
+      gui.show(d);
+      sleeper.sleepFor(50);  // wait for 50 milliseconds.
+   }
+}
+```
+
+Now let's discuss `initialize`.
+Note that a Ball is just a sprite, but a Block is both
 a sprite and a collidable.  So when we add a Ball we need to call only
 `addSprite()` but when we add a Block we need to call both `addSprite` and `addCollidable`.
-What if we forget one of them? This is error-prone. What can we do? One way around this
+What if we forget one of them? Or if we try to add ball as a collidable?
+This is error-prone. What can we do? One way around this
 is to let each of the game objects know how they should be added to the game.
 In this example, both Ball and Sprite will have a `addToGame(Game g)` method.
 This method will be in charge of adding the ball and the block to the game,
@@ -259,21 +275,6 @@ public class Game {
 }
 ```
   
-The `run()` method will be the similar to the game loop from before, but will
-use the sprites collection:
-```java
-public void run() {
-   //...
-   while (true) {
-      this.sprites.notifyAllTimePassed();
-      DrawSurface d = gui.getDrawSurface();
-      this.sprites.drawAllOn(d);
-      gui.show(d);
-      sleeper.sleepFor(50);  // wait for 50 milliseconds.
-   }
-}
-```
-
 ### Make it work
 
 Create a program with main that does the following, and make sure that it works (that is, creates a ball and blocks, and the ball is bouncing around the screen hitting blocks and changing directions).
@@ -305,6 +306,7 @@ public class Paddle implements Sprite, Collidable {
    public Rectangle collisionRectangle();
    public Velocity hit(Point collisionPoint, Velocity currentVelocity);
 }
+```
 
 How does the Paddle move? its `timePassed` method should check if the "left" or "right" keys are pressed, and if so move it accordingly.
 
