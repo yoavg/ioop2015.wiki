@@ -120,7 +120,7 @@ public class GameEnvironment {
 ```
 
 The `CollisionInfo` class should hold the following information:
-```
+```java
 public class CollisionInfo {
    // the point at which the collision occurs.
    public Point collisionPoint();
