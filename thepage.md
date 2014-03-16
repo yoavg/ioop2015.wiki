@@ -361,6 +361,8 @@ Each block should start with one hit, except for the blocks at the top row that 
 * Blocks should lose hits when hit (until they reach `X`, and then they should not change any more).
 * You should have tall or wide blocks at the borders of the screen so that the ball never travels outside of the screen.
 
+![ass3game](images/arkanoid-ass3.png)
+
 ## What to submit:
 
 Submit all the classes and interfaces described above.
