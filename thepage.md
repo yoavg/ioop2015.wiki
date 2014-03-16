@@ -13,6 +13,10 @@ we will deal with block removal in future assignments.
 
 A new Object-oriented construct we will use are Interfaces.
 
+## biuoop
+
+We remind you that the `biuoop` package and documentation are available [here](http://u.cs.biu.ac.il/~89-111/biuoop/)
+
 ## Part 1 -- Collision Detection
 
 In the previous assignment, your Ball bounced whenever it crossed the screen boundary.
@@ -106,9 +110,6 @@ public class GameEnvironment {
    // add the given collidable to the environment.
    public void addCollidable(Collidable c);
 
-   // remove the given collidable from the environment.
-   public void removeCollidable(Collidable c);
-
    // Assume an object moving from line.start() to line.end().
    // If this object will not collide with any of the collidables
    // in this collection, return null. Else, return the information
@@ -166,11 +167,204 @@ We suggest that before proceeding, you create a simple main that does the follow
 
 You may want to have some very wide or tall blocks at the borders of your screen so that the ball does not fall off the borders. Make sure things behave as expected -- the ball should bounce to the correct direction whenever it hits any of the blocks.  The movement should look relatively smooth.
 
+One thing to be particularly aware of is what happens when a ball hits a block: if it hits is from below or above, it should change the vertical direction. If it is hit from the sides, it should change its horizontal direction. Make sure this is indeed what happens!
+
 ## Part 2 -- the Sprite interface
 
+In computer graphics and games, a [Sprite](http://en.wikipedia.org/wiki/Sprite_(computer_graphics)) is a game object that can be drawn to the screen (and which is not just a background image).  
+Sprites can be drawn on the screen, and can be notified that time has passed (so that they know to change their position / shape / appearance / etc).
+In our design, all of the game objects (Ball, Block, Paddle, ...) are `Sprite`s -- they will implement the `Sprite` interface:
+```java
+public interface Sprite {
+   // draw the sprite to the screen
+   public void drawOn(DrawSurface d);
+   // notify the sprite that time has passed
+   public void timePassed();
+}
+```
+
+Notice that `Ball` and `Block` already implement a part of the interface -- they both have a `drawOn` method. In order to make it official, you need to add the "implements" part to the class definition, and implement also the `timePassed` method.  What should `timePassed` do? For the ball, it should move one step.
+For the block, currently we do nothing.  If we wanted to have animated blocks (for example, blocks that change their color over time, or have a different graphics effect) we could use the timePassed method to implement this behavior.
+
+What do we gain by introducing the `Sprite` interface? We can now simplify the animation loop, and decouple it from the specific game objects -- the animation loop should not care that we have a ball and some blocks and a paddle and deal with each of them individually.  As far as the animation loop is concerned, there is only a collection of sprites.  It will then first draw all of the sprites, then notify all of them that time has passed.  We can then dynamically add different sprites (say we want to suddenly have two balls instead of one, or introduce a new type of a block, or maybe a flying monster) without touching the logic of the animation loop -- as far as it concerned, nothing has changed: there's just a collection of sprites.
+
+### The new animation loop
+
+Currently, the `GameEnvironment` holds a list of `Collidable` objects.
+Similarly, a `SpriteCollection` will hold a collection of sprites.
+
+```java
+public class SpriteCollection {
+   public void addSprite(Sprite s);
+ 
+   // call timePassed() on all sprites.
+   public void notifyAllTimePassed();
+
+   // call drawOn(d) on all sprites.
+   public void drawAllOn(DrawSurface d);
+}
+```
+
+Ok, so we have a collection of sprites. Where will it live?
+We will create a `Game` class that will hold the sprites and
+the collidables, and will be in charge of the animation
+(This class is currently fairly basic, we will change it in
+future assignments).
+
+```java
+public class Game {
+   private SpriteCollection sprites;
+   private GameEnvironment environment;
+
+   public void addCollidable(Collidable c);
+   public void addSprite(Sprite s);
+   
+   // Initialize a new game: create the Blocks and Ball (and Paddle) 
+   // and add them to the game.
+   public void initialize();
+   
+   // Run the game -- start the animation loop.
+   public void run();
+}
+```
+
+The `initialize()` method is in charge of setting up the game -- creating
+the GUI, adding the blocks in a nice pattern, adding the ball (associating
+the ball with the GameEnvironment) and adding 
+any other game objects (such as the paddle). The `run()` method is the 
+animation loop, that will go over all the sprites, and for each one will
+call drawOn and timePassed on each of them.
+
+Let's discuss `initialize` for a while.
+Note that when we add a Ball is just a sprite, but a Block is both
+a sprite and a collidable.  So when we add a Ball we need to call only
+`addSprite()` but when we add a Block we need to call both `addSprite` and `addCollidable`.
+What if we forget one of them? This is error-prone. What can we do? One way around this
+is to let each of the game objects know how they should be added to the game.
+In this example, both Ball and Sprite will have a `addToGame(Game g)` method.
+This method will be in charge of adding the ball and the block to the game,
+calling the appropriate game methods.
+
+So, the body of `initialize()` will look something like this:
+```java
+public class Game {
+   public void initialize() {
+      Ball ball = new Ball(...);
+      b.addToGame(this);
+      for (...) {
+         Block block = new Block(...);
+         block.addToGame(this);
+      }
+   }
+}
+```
+  
+The `run()` method will be the similar to the game loop from before, but will
+use the sprites collection:
+```java
+public void run() {
+   //...
+   while (true) {
+      this.sprites.notifyAllTimePassed();
+      DrawSurface d = gui.getDrawSurface();
+      this.sprites.drawAllOn(d);
+      gui.show(d);
+      sleeper.sleepFor(50);  // wait for 50 milliseconds.
+   }
+}
+```
+
+### Make it work
+
+Create a program with main that does the following, and make sure that it works (that is, creates a ball and blocks, and the ball is bouncing around the screen hitting blocks and changing directions).
+
+```java
+public static void main(String[] args) {
+   Game game = new Game();
+   game.initialize();
+   game.run();
+}
+```
 
 ## Part 3 -- the Paddle
 
-## Part 4 -- putting it all together
+The `Paddle` is the player in the game. It is a rectangle that is controlled by the arrow keys, and moves according to the player key presses. It should implement the Sprite and the Collidable interfaces. It should also know how to move to the left and to the right:
 
+```java
+public class Paddle implements Sprite, Collidable {
+   private biuoop.KeyboardSensor keyboard;
+
+   public void moveLeft();
+   public void moveRight();
+   
+   // Sprite
+   public void timePassed();
+   public void drawOn(DrawSurface d);
+
+   // Collidable
+   public Rectangle collisionRectangle();
+   public Velocity hit(Point collisionPoint, Velocity currentVelocity);
+}
+
+How does the Paddle move? its `timePassed` method should check if the "left" or "right" keys are pressed, and if so move it accordingly.
+
+### Reading key presses
+In order to read the key presses, you can use the `KeyboardSensor` interface from the biuoop class.
+A `KeyboardSensor` is created from a gui object:
+```java
+//...
+biuoop.GUI gui = new biuoop.GUI(...);
+biuoop.KeyboardSensor keyboard = gui.getKeyboardSensor();
+//...
+```
+
+Once created, you can ask it if a key is currently pressed:
+```java
+if (keyboard.isPressed("a")) {
+  System.out.println("the 'a' key is pressed");
+}
+```
+
+In order to check for "special" keys such as the arrows or the return key, use the special
+constants defined in KeyboardSensor, for example:
+```java
+if (keyboard.isPressed(KeyboardSensor.LEFT_KEY)) {
+  System.out.println("the 'left arrow' key is pressed");
+}
+```
+
+### Make it work
+
+The paddle should hold a KeyboardSensor object, which should be passed to it upon construction.
+
+Update the Game object include also a user-controlled paddle, and make sure the ball bounces when it hits the paddle.
+
+
+## Part 4 -- Blocks that count hits
+
+While we do not remove blocks in this assignment, we do want to indicate that they
+were hit.  Each block should be initialized with a positive number of hit-points.
+The hit point will be indicated visually on the block (as a white number / letter in the middle of the block).
+If there are zero points, the block should show 'X'. When a ball hits the block, the
+number of hit points should decrease (when the number of points is 0, it will stay 0).
+
+Change the Block class to support this behavior.
+
+## Part 5 -- putting it all together
+
+Create a class file called `Ass3Game` with a main method that does the following:
+
+* Create a game object, initializes and runs it.
+* The game should include a paddle (which is controlled by the left and right arrows), **two** balls, and blocks.
+* The blocks should be arranged in a pattern following the image below. The exact sizes and colors are not important, but choose reasonable sizes and make each row a different color.
+Each block should start with one hit, except for the blocks at the top row that should start with two hits.
+* Blocks should lose hits when hit (until they reach `X`, and then they should not change any more).
+* You should have tall or wide blocks at the borders of the screen so that the ball never travels outside of the screen.
+
+## What to submit:
+
+Submit all the classes and interfaces described above.
+
+Your `compile` target should compile all the classes.
+Your single `run` target should run the main in the `Ass3Game` class.
 
