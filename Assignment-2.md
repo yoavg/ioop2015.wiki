@@ -128,16 +128,16 @@ public class SimpleGuiExample {
 ```
 This code is using [packages](UsingPackages). In particular, it is using the `biuoop` package which we provide, as well as classes from the `java.util.` and `java.awt` packages which are part of the java runtime environment (and are always available).
 
-The `GUI`, `DrawSurface` and `Sleeper` classes belong to the `biuoop` package, which are defined in the [biuoop-1.0.jar](http://www.cs.biu.ac.il/~89-111/biuoop/biuoop-1.0.jar) file. In order to use this code, java needs to know where to look for it. After you download the `biuoop-1.0.jar` file and put it in the directory of the `SimpleGuiExample.java` file,
+The `GUI`, `DrawSurface` and `Sleeper` classes belong to the `biuoop` package, which are defined in the [biuoop-1.1.jar](http://www.cs.biu.ac.il/~89-111/biuoop/biuoop-1.1.jar) file. In order to use this code, java needs to know where to look for it. After you download the `biuoop-1.1.jar` file and put it in the directory of the `SimpleGuiExample.java` file,
 Compile and run the code using:
 ```bash
-> javac -cp biuoop-1.0.jar:. SimpleGuiExample.java
-> java -cp biuoop-1.0.jar:. SimpleGuiExample
+> javac -cp biuoop-1.1.jar:. SimpleGuiExample.java
+> java -cp biuoop-1.1.jar:. SimpleGuiExample
 ```
-The `-cp` switch is the *class-path*, it tells java to look for classes in the `biuoop-1.0.jar` file and in the current directory (`.`), instead of the default behavior which is to look for classes only in the current directory.
+The `-cp` switch is the *class-path*, it tells java to look for classes in the `biuoop-1.1.jar` file and in the current directory (`.`), instead of the default behavior which is to look for classes only in the current directory.
 
 > **Note**: In Windows, the separator in the `-cp` argument is `;` instead of `:`, so your lines should
-> look like: `java -cp biuoop-1.0.jar;. SimpleGuiExample` 
+> look like: `java -cp biuoop-1.1.jar;. SimpleGuiExample` 
 
 Make sure you were able to compile and run this code before you proceed.
 
@@ -339,7 +339,7 @@ ball.setVelocity(v);
 One ball is nice, but a bit boring. We want to see many bouncing balls. In this task, you should create a program called `MultipleBouncingBallsAnimation`.
 This program is invoked from the commandline, and each argument is a size of a Ball:
 ```bash
-> java -cp biuoop-1.0.jar:. MultipleBouncingBallsAnimation 12 2 3 4 2 9
+> java -cp biuoop-1.1.jar:. MultipleBouncingBallsAnimation 12 2 3 4 2 9
 ```
 
 This will create an animation with 6 balls, of sizes 12, 2, 3, 4, 2 and 9 respectively.
