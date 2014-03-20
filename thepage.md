@@ -69,7 +69,8 @@ life easier.
 ### The Collidable interface
 
 The `Collidable` interface will be used by things that can be collided with.
-In this assignment, this means the `Block`s, the `Paddle` and the `Wall`s.
+In this assignment, this means the `Block`s and the `Paddle` (in order for the ball to bounce from
+the edges of the screen, we will place large blocks there).
 What do we need to know about things we may collide with? First, we need to know
 their location and size (to know if we are colliding with it or not). Second, we need
 to know what happens when the collision occurs.
@@ -241,10 +242,10 @@ use the sprites collection:
 public void run() {
    //...
    while (true) {
-      this.sprites.notifyAllTimePassed();
       DrawSurface d = gui.getDrawSurface();
       this.sprites.drawAllOn(d);
       gui.show(d);
+      this.sprites.notifyAllTimePassed();
       sleeper.sleepFor(50);  // wait for 50 milliseconds.
    }
 }
@@ -338,11 +339,16 @@ if (keyboard.isPressed(KeyboardSensor.LEFT_KEY)) {
 }
 ```
 
+### A more "Fun" Paddle:
+
+In order for the game to be more enjoyable, we require the following behavior from the paddle: think of the paddle as having 5 equally-spaced regions. The behavior of the ball's bounce depends on where it hits the paddle. Let's denote the left-most region as 1 and the rightmost as 5 (so the middle region is 3).
+If the ball hits the middle region (region 3), it should keep its horizontal direction and only change its vertical one (like when hitting a block). However, if we hit region 1, the ball should bounce back with an angle of 300 degrees (-60), regardless of where it came from. Remember, angle 0 = 360 is "up", so 300 means "a lot to the left". Similarly, for region 2 is should bounce back 330 degrees (a little to the left), for region 4 it should bounce in 30 degrees, and for region 5 in 60 degrees.
+
 ### Make it work
 
 The paddle should hold a KeyboardSensor object, which should be passed to it upon construction.
 
-Update the Game object include also a user-controlled paddle, and make sure the ball bounces when it hits the paddle.
+Update the Game object to include also a user-controlled paddle, and make sure the ball bounces when it hits the paddle.
 
 
 ## Part 4 -- Blocks that count hits
@@ -350,8 +356,7 @@ Update the Game object include also a user-controlled paddle, and make sure the 
 While we do not remove blocks in this assignment, we do want to indicate that they
 were hit.  Each block should be initialized with a positive number of hit-points.
 The hit point will be indicated visually on the block (as a white number / letter in the middle of the block).
-If there are zero points, the block should show 'X'. When a ball hits the block, the
-number of hit points should decrease (when the number of points is 0, it will stay 0).
+When a ball hits the block, the number of hit-points should decrease (when the number of points is 0, it will stay 0). A block with 0 hit-points should have a 'X' displayed on it (see picture at the bottom).
 
 Change the Block class to support this behavior.
 
@@ -375,3 +380,4 @@ Submit all the classes and interfaces described above.
 Your `compile` target should compile all the classes.
 Your single `run` target should run the main in the `Ass3Game` class.
 
+Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
