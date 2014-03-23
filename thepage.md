@@ -242,14 +242,24 @@ use the sprites collection:
 public void run() {
    //...
    while (true) {
+      long startTime = System.currentTimeMillis(); // timing
+
       DrawSurface d = gui.getDrawSurface();
       this.sprites.drawAllOn(d);
       gui.show(d);
       this.sprites.notifyAllTimePassed();
-      sleeper.sleepFor(50);  // wait for 50 milliseconds.
+      
+      // timing
+      long usedTime = System.currentTimeMillis() - startTime;
+      long milliSecondLeftToSleep = 50 - usedTime;
+      if (milliSecondLeftToSleep > 0) {
+          sleeper.sleepFor(milliSecondLeftToSleep);
+      }
    }
 }
 ```
+
+Another change from the previous loop are the lines marked as `// timing`. Because we are now doing more work in the loop body, the time it takes to perform the work may be non-negligible. We therefor subtract the time it takes to do the work from the sleep time of 50 milliseconds.
 
 Now let's discuss `initialize`.
 Note that a Ball is just a sprite, but a Block is both
