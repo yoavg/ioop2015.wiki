@@ -1,3 +1,5 @@
+Due Date: April 6, 2014.
+
 # Collision Detection, Paddle and Blocks
 
 In the previous assignment, you were introduced to the biuoop classes.
