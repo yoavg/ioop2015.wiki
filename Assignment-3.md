@@ -84,13 +84,13 @@ The Collidable interface is the following:
 
 public interface Collidable {
    // Return the "collision shape" of the object. 
-   public Rectangle getCollisionRectangle();
+   Rectangle getCollisionRectangle();
 
    // Notify the object that we collided with it at collisionPoint with
    // a given velocity.
    // The return is the new velocity expected after the hit (based on
    // the force the object inflicted on us). 
-   public Velocity hit(Point collisionPoint, Velocity currentVelocity);
+   Velocity hit(Point collisionPoint, Velocity currentVelocity);
 }
 ```
 
@@ -180,9 +180,9 @@ In our design, all of the game objects (Ball, Block, Paddle, ...) are `Sprite`s 
 ```java
 public interface Sprite {
    // draw the sprite to the screen
-   public void drawOn(DrawSurface d);
+   void drawOn(DrawSurface d);
    // notify the sprite that time has passed
-   public void timePassed();
+   void timePassed();
 }
 ```
 
