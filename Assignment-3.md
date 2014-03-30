@@ -316,7 +316,7 @@ public class Paddle implements Sprite, Collidable {
    public void drawOn(DrawSurface d);
 
    // Collidable
-   public Rectangle collisionRectangle();
+   public Rectangle getCollisionRectangle();
    public Velocity hit(Point collisionPoint, Velocity currentVelocity);
 
    // Add this paddle to the game.
