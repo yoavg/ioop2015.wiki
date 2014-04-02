@@ -244,6 +244,21 @@ Some candidate for simplifications are:
 
 But the sky is the limit.
 
+Note that unlike in the previous section, in the more advanced simplifications we cannot
+work only at the `Expression` level: for example when simplifying (x^y)^z, is it not sufficient
+for the outer Expression `Pow(Pow(x,y), z)` to know that the inner `Pow(x,y)` is an Expression -- we want to give special treatment to inner expressions of type `Pow`. For this, we can use the `instanceof` keyword:
+```java
+Expression e = new Variable("x");
+if (e instanceof Variable) {
+   // something
+} else {
+  // ...
+}
+```
+
+**Hint:** the third simplification we suggest relies on the distributive and associative rules.
+You may want to create other types of expressions (not necessarily binary) in order to help with the simplification process.
+
 ## What to submit:
 
 @@@
