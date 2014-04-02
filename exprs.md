@@ -89,7 +89,7 @@ Should print `The result is: 36`
 In this last example, we make use of the `Map` interface for mapping keys to values. You can read more about it [here](Map). We created a map called `assignment` mapping the value `"x"` to `2` and the value
 `"y"` to `4`, and then evaluated the expression `e2` with these values, resulting in (2 + 4)^2, which is 36.
 
-### The actual code
+### What you need to implement
 
 In the first part,we begin with a simple interface called `Expression`:
 
@@ -119,6 +119,7 @@ You should write following classes, each of them corresponding to an atomic expr
 * Binary expressions: `Plus`, `Minus`, `Mult`, `Div`, `Pow`, `Log`.
 
 The `Log(b, x)` function is the log of `x` in base `b`, for example Log(2,8) = 3.
+The `Neg(x)` function is the negation, for example Neg(1) = -1 and Neg(-1) = 1. 
 
 `Num` should have a constructor accepting a `double`.
 `Var` should have a constructor accepting a `String`.
@@ -132,4 +133,121 @@ Try to put shared code in the base classes instead of the leaf classes. Example 
 that can be in the base classes are `double evaluate()` and `List<String> getVariables()`.
 You can add whatever non-public methods you want to the class hierarchy in order to help with code sharing.
 
+### Test your code
+
+Create a class with a `main` method that creates some nested expressions (for example `Expression e` and then prints them, evaluates them, and asks for the variables in them).
+
+## Part 2 -- Automatic Differentitation
+
+We can now create expressions, get their variables, and evaluate them with given variable assignments.
+
+In this part we will also differentiate them according to a given variable.
+
+Add the following method to the Expression interface:
+```java
+public interface Expression {
+   // ... as before
+   
+   // Returns the expression tree resulting from differentiating
+   // the current expression relative to variable `var`.
+   Expression differentiate(String var);
+}
+``` 
+
+For example:
+```java
+Expression e = new Pow(new Var("x"), new Num(4));
+Expression de = e.differentiate("x");
+System.out.println(de); // we expect to see (4*x)^3
+```
+
+If your calclus is a bit rusty, the [Wikipedia page for differentiation rules]( http://en.wikipedia.org/wiki/Differentiation_rules) has a useful summary.
+
+## Part 3 -- Simplification
+
+If you tried to differentiate some non-trivial expressions using your code from part 2,
+you probably noticed that while the resulting expressions are (hopefully) technically correct,
+they are also quite messy and contain many "redundant" parts.
+For example:
+
+```java
+Expression e = new Pow(new Plus(new Variable("x"), new Variable("y")), new Number(2));
+System.out.println(e.differentiate("x"));
+// the result is:
+// (((x + y) ^ 2.0) * (((1.0 + 0.0) * (2.0 / (x + y))) + (0.0 * log(e, (x + y)))))
+```
+
+This is correct, but really hard to read. We need to "simplify" the expression to make it
+more friendly to humans.
+
+We will add another method to the Expression interface. This method
+will return a new expression which is a simplified version of the current one.
+
+```java
+public interface Expression {
+   // ... as before
+
+   // Returned a simplified version of the current expression.
+   Expression simplify();
+}
+```
+
+Example usage:
+```java
+Expression e = new Pow(new Plus(new Variable("x"), new Variable("y")), new Number(2));
+System.out.println(e.differentiate("x"));
+// the result is:
+// (((x + y) ^ 2.0) * (((1.0 + 0.0) * (2.0 / (x + y))) + (0.0 * log(e, (x + y)))))
+System.out.println(e.differentiate("x").simplify());
+// the result is:
+// (((x + y) ^ 2.0) * (2.0 / (x + y)))
+
+e = new Pow(new Variable("e"), new Variable("x"));
+System.out.println(e.differentiate("x"));
+// ((e ^ x) * ((0.0 * (x / e)) + (1.0 * log(e, e))))
+System.out.println(e.differentiate("x").simplify());
+// (e ^ x)
+```
+
+While the result is not as simple as 2*((x + y)^2), it is much simpler than before.
+
+You need to support the following simplifications:
+
+* x * 1 = x
+* x * 0 = 0
+* x + 0 = x
+* x / x = 1
+* X / 1 = x
+* log(x, x) = 1
+* an expression without variables evaluates to its result. `((2*8)-6)^2 => 100`.
+
+These should be recursive, so that, for example: `(log(9x, 9x)*2y) => 2y`
+and `(9x + (4x * sin(0))) => 9x`.
+
+## Part 4 -- advanced simplification
+
+**This part is a bonus. You can get full grade on this assignment also without the
+bonus, but implementing it will give you up to an extra 25 points (so the final grade for this
+assignment can be 125).**
+
+The simplification you implemented in Part 3 was useful, but still leaves a lot to be desired.
+In this part, you will improve the simplification mechanism to make it more powerful.
+
+Your job is to make the best simplification possible, so that you get the most compact expressions.
+
+Some candidate for simplifications are:
+* (x^y)^z => x^(y*z)
+* (2x + 4x) => 6x
+* nested expressions (2x + (2 + (4x + 1))) => 6x + 3
+
+But the sky is the limit.
+
+## What to submit:
+
+@@@
+
+### If you did the bonus:
+
+@@@
+ 
 
