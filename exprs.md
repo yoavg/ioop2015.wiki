@@ -19,7 +19,7 @@ sin(((2x + y) * 4)^x)
 
 Where the `^` symbol denotes the "power" operator, and `x` and `y` are variables.
 
-Note that this relatively complex expression is composed of atomic expressions which are either binary or unary.
+Note that this relatively complex expression is composed of atomic expressions which are either binary or unary, arranged in a tree structure. The expression itself is the root of the tree.
 
 The unary expressions are:
 
@@ -58,11 +58,24 @@ Once we have an expression, we would like to be able to:
 
 * Get a nice and readable string representation:
 ```java
-String s = e2.infixNotation();
+String s = e2.toString();
 System.out.println(s);
 ```
 Should print ```((x + y)^2)```
-   
+
+* Ask about the variables in the expression:
+```java
+List<String> vars = e2.getVariables();
+for (String v : vars) {
+   System.out.println(v);
+}   
+```
+Should print
+```
+x
+y
+```
+
 * Evaluate its value for a given variable assignment:
 ```java
 Map<String, Double> assignment = new TreeMap<String, Double>();
@@ -73,7 +86,45 @@ System.out.println("The result is: " + value);
 ```
 Should print `The result is: 36`
 
-In this last example, we make use of the `Map` interface for mapping keys to values. You can read more about it [here](Map).
+In this last example, we make use of the `Map` interface for mapping keys to values. You can read more about it [here](Map). We created a map called `assignment` mapping the value `"x"` to `2` and the value
+`"y"` to `4`, and then evaluated the expression `e2` with these values, resulting in (2 + 4)^2, which is 36.
 
+### The actual code
 
+In the first part,we begin with a simple interface called `Expression`:
+
+```java
+public interface Expression {
+   // Evaluate the expression using the variable values provided
+   // in the assignment, and return the result.  If the expression
+   // contains a variable which is not in the assignment, an exception
+   // is thrown. 
+   double evaluate(Map<String, Double> assignment) throws Exception;
+
+   // A convenience method. Like the `evaluate(assignment)` method above,
+   // but uses an empty assignment.
+   double evaluate() throws Exception;
+
+   // Returns a list of the variables in the expression.
+   List<String> getVariables();
+
+   // Returns a nice string representation of the expression.
+   String toString();
+}
+```
+
+You should write following classes, each of them corresponding to an atomic expression, and each of them should implement the Expression interface.
+* `Num`, `Var` -- representing numbers and variables.
+* Unary expressions: `Sin`, `Cos`, `Neg`.
+* Binary expressions: `Plus`, `Minus`, `Mult`, `Div`, `Pow`, `Log`.
+The `Log(b, x)` function is the log of `x` in base `b`, for example Log(2,8) = 3.
+
+`Num` should have a constructor accepting a `double`.
+`Var` should have a constructor accepting a `String`.
+The unary expressions should have a constructor accepting an `Expression`.
+The binary expressions should have a constructor accepting two `Expression`s. 
+ 
+* Num
+* Var
+* 
 
