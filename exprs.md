@@ -50,13 +50,11 @@ Expression e = new Sin(
 
 The tree is given below:
 
-@@TREE@@
+![expression tree](images/tree.png)
 
 Note that all the nodes in the tree are expressions (according to the `Expression` interface):
 
-@@TREE-EXP@@
-
-
+![expression tree](images/etree.png)
 
 Similarly, we could represent `(x + y)^2` as:
 
