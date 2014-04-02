@@ -65,50 +65,50 @@ Expression e2 = new Pow(new Plus(new Var("x"), new Var("y")), new Num("2"));
 Once we have an expression, we would like to be able to:
 
 * Get a nice and readable string representation:
-```java
-String s = e2.toString();
-System.out.println(s);
-```
-Should print ```((x + y)^2)```
+   ```java
+   String s = e2.toString();
+   System.out.println(s);
+   ```
+   Should print ```((x + y)^2)```
 
-* Ask about the variables in the expression:
-```java
-List<String> vars = e2.getVariables();
-for (String v : vars) {
-   System.out.println(v);
-}   
-```
-Should print
-```
-x
-y
-```
+   * Ask about the variables in the expression:
+   ```java
+   List<String> vars = e2.getVariables();
+   for (String v : vars) {
+      System.out.println(v);
+   }   
+   ```
+   Should print
+   ```
+   x
+   y
+   ```
 
 * Assign values to variables:
-```java
-Expression e3 = e2.assign("y", e2);
-System.out.println(e3);
-// (x + ((x + y)^2))^2
-e3 = e3.assign("x", new Num(1))
-System.out.println(e3);
-// (1 + ((1 + y)^2))^2
-```
+   ```java
+   Expression e3 = e2.assign("y", e2);
+   System.out.println(e3);
+   // (x + ((x + y)^2))^2
+   e3 = e3.assign("x", new Num(1))
+   System.out.println(e3);
+   // (1 + ((1 + y)^2))^2
+   ```
 
-In the first `assign` the variable `y` was assigned the Expression `(x+y)^2`, while in the
-second `assign` the variable `x` was assigned the Expression `1`.
+   In the first `assign` the variable `y` was assigned the Expression `(x+y)^2`, while in the
+   second `assign` the variable `x` was assigned the Expression `1`.
 
 * Evaluate its value for a given variable assignment to numbers:
-```java
-Map<String, Double> assignment = new TreeMap<String, Double>();
-assignment.put("x", 2);
-assignment.put("y", 4);
-double value = e2.evaluate(assignment);
-System.out.println("The result is: " + value);
-```
-Should print `The result is: 36`
+   ```java
+   Map<String, Double> assignment = new TreeMap<String, Double>();
+   assignment.put("x", 2);
+   assignment.put("y", 4);
+   double value = e2.evaluate(assignment);
+   System.out.println("The result is: " + value);
+   ```
+   Should print `The result is: 36`
 
-In this last example, we make use of the `Map` interface for mapping keys to values. You can read more about it [here](Map). We created a map called `assignment` mapping the value `"x"` to `2` and the value
-`"y"` to `4`, and then evaluated the expression `e2` with these values, resulting in (2 + 4)^2, which is 36.
+   In this last example, we make use of the `Map` interface for mapping keys to values. You can read more about it [here](Map). We created a map called `assignment` mapping the value `"x"` to `2` and the value
+   `"y"` to `4`, and then evaluated the expression `e2` with these values, resulting in (2 + 4)^2, which is 36.
 
 ### What you need to implement
 
