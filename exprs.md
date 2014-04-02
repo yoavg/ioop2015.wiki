@@ -152,7 +152,7 @@ The `Neg(x)` function is the negation, for example Neg(1) = -1 and Neg(-1) = 1.
 The unary expressions should have a constructor accepting an `Expression`.
 The binary expressions should have a constructor accepting two `Expression`s. 
 
-The implementation will make heavy use of recursion. For example, in order to evaluate an expression, you need to first evaluate its sub-expressions and then apply some function to the, with the base cases being the evaluation of the `Var` and `Num` expressions.
+The implementation will make heavy use of recursion. For example, in order to evaluate an expression, you need to first evaluate its sub-expressions and then apply some function to the results, with the base cases being the evaluation of the `Var` and `Num` expressions.
 
 **Constructor Shortcuts**
 
