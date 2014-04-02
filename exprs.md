@@ -268,7 +268,7 @@ You need to support the following simplifications:
 * an expression without variables evaluates to its result. `((2*8)-6)^2 => 100`.
 
 These should be recursive, so that, for example: `(log(9x, 9x)*2y) => 2y`
-and `(9x + (4x * sin(0))) => 9x`.
+and `((3+6)*x + (4x * sin(0))) => 9x`.
 
 ## Part 4 -- advanced simplification
 
