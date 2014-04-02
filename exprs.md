@@ -117,6 +117,7 @@ You should write following classes, each of them corresponding to an atomic expr
 * `Num`, `Var` -- representing numbers and variables.
 * Unary expressions: `Sin`, `Cos`, `Neg`.
 * Binary expressions: `Plus`, `Minus`, `Mult`, `Div`, `Pow`, `Log`.
+
 The `Log(b, x)` function is the log of `x` in base `b`, for example Log(2,8) = 3.
 
 `Num` should have a constructor accepting a `double`.
@@ -124,7 +125,11 @@ The `Log(b, x)` function is the log of `x` in base `b`, for example Log(2,8) = 3
 The unary expressions should have a constructor accepting an `Expression`.
 The binary expressions should have a constructor accepting two `Expression`s. 
  
-* Num
-* Var
-* 
+* You should also implement the abstract base classes `BaseExpression`, `UnaryExpression` and `BinaryExpression`, and have the different expression classes inherit from them, according to the
+following hierarchy:
+
+Try to put shared code in the base classes instead of the leaf classes. Example for candidate methods
+that can be in the base classes are `double evaluate()` and `List<String> getVariables()`.
+You can add whatever non-public methods you want to the base or to the non-abstract classes in order to help with code sharing.
+
 
