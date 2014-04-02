@@ -288,7 +288,7 @@ Some candidate for simplifications are:
 
 But the sky is the limit.
 
-Note that unlike in the previous section, in the more advanced simplifications we cannot
+Note that unlike in the previous section, in the more advanced simplifications we _cannot_
 work only at the `Expression` level: for example when simplifying (x^y)^z, is it not sufficient
 for the outer Expression `Pow(Pow(x,y), z)` to know that the inner `Pow(x,y)` is an Expression -- we want to give special treatment to inner expressions of type `Pow`. For this, we can use the `instanceof` keyword:
 ```java
