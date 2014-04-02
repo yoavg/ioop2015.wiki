@@ -48,6 +48,16 @@ Expression e = new Sin(
                      new Var("x")))
 ```
 
+The tree is given below:
+
+@@TREE@@
+
+Note that all the nodes in the tree are expressions (according to the `Expression` interface):
+
+@@TREE-EXP@@
+
+
+
 Similarly, we could represent `(x + y)^2` as:
 
 ```java
@@ -125,7 +135,13 @@ The `Neg(x)` function is the negation, for example Neg(1) = -1 and Neg(-1) = 1.
 `Var` should have a constructor accepting a `String`.
 The unary expressions should have a constructor accepting an `Expression`.
 The binary expressions should have a constructor accepting two `Expression`s. 
- 
+
+The implementation will make heavy use of recursion. For example, in order to evaluate an expression, you need to first evaluate its sub-expressions and then apply some function to the, with the base cases being the evaluation of the `Var` and `Num` expressions.
+
+**Constructor Shortcuts**
+
+In order to make it easier to create expressions, add also constructors that provide "shortcuts" for creating the `Num` and `Var` classes. For example, instead of writing `new Plus(new Var("x"), new Num(5))` we would like to be able to write `new Plus("x", 5)` and get the same resulting expression. 
+
 * You should also implement the abstract base classes `BaseExpression`, `UnaryExpression` and `BinaryExpression`, and have the different expression classes inherit from them, according to the
 following hierarchy:
 
@@ -134,6 +150,11 @@ following hierarchy:
 Try to put shared code in the base classes instead of the leaf classes. Example for candidate methods
 that can be in the base classes are `double evaluate()` and `List<String> getVariables()`.
 You can add whatever non-public methods you want to the class hierarchy in order to help with code sharing.
+
+### How to approach this
+
+You need to implement many classes. One way to approach this would be to start with only a subset of the classes, for example only `Var`, `Num`, `Plus` and `Minus`. Once these are working, see if you can move some of the shared code to the base classes `UnaryExpression`, `BinaryExpression` and `BaseExpression`.
+Then, go ahead and implement the rest of the expression classes.
 
 ### Test your code
 
@@ -222,6 +243,9 @@ You need to support the following simplifications:
 * x + 0 = x
 * x / x = 1
 * X / 1 = x
+* X - 0 = 0
+* 0 - X = -X
+* X - X = 0
 * log(x, x) = 1
 * an expression without variables evaluates to its result. `((2*8)-6)^2 => 100`.
 
@@ -241,8 +265,8 @@ Your job is to make the best simplification possible, so that you get the most c
 
 Some candidate for simplifications are:
 * (x^y)^z => x^(y*z)
-* (2x + 4x) => 6x
-* nested expressions (2x + (2 + (4x + 1))) => 6x + 3
+* ((2*x) + (4*x)) => 6*x
+* nested expressions ((2*x) + (2 + ((4*x) + 1))) => 6x + 3
 
 But the sky is the limit.
 
