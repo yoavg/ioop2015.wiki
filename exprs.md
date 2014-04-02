@@ -64,14 +64,14 @@ Expression e2 = new Pow(new Plus(new Var("x"), new Var("y")), new Num("2"));
 
 Once we have an expression, we would like to be able to:
 
-* Get a nice and readable string representation:
+* **Get a nice and readable string representation:**
    ```java
    String s = e2.toString();
    System.out.println(s);
    ```
    Should print ```((x + y)^2)```
 
-   * Ask about the variables in the expression:
+* **Ask about the variables in the expression:**
    ```java
    List<String> vars = e2.getVariables();
    for (String v : vars) {
@@ -84,7 +84,7 @@ Once we have an expression, we would like to be able to:
    y
    ```
 
-* Assign values to variables:
+* **Assign values to variables:**
    ```java
    Expression e3 = e2.assign("y", e2);
    System.out.println(e3);
@@ -97,7 +97,7 @@ Once we have an expression, we would like to be able to:
    In the first `assign` the variable `y` was assigned the Expression `(x+y)^2`, while in the
    second `assign` the variable `x` was assigned the Expression `1`.
 
-* Evaluate its value for a given variable assignment to numbers:
+* **Evaluate its value for a given variable assignment to numbers:**
    ```java
    Map<String, Double> assignment = new TreeMap<String, Double>();
    assignment.put("x", 2);
