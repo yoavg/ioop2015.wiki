@@ -175,7 +175,7 @@ they are also quite messy and contain many "redundant" parts.
 For example:
 
 ```java
-Expression e = new Pow(new Plus(new Variable("x"), new Variable("y")), new Number(2));
+Expression e = new Pow(new Plus(new Var("x"), new Var("y")), new Num(2));
 System.out.println(e.differentiate("x"));
 // the result is:
 // (((x + y) ^ 2.0) * (((1.0 + 0.0) * (2.0 / (x + y))) + (0.0 * log(e, (x + y)))))
@@ -198,7 +198,7 @@ public interface Expression {
 
 Example usage:
 ```java
-Expression e = new Pow(new Plus(new Variable("x"), new Variable("y")), new Number(2));
+Expression e = new Pow(new Plus(new Var("x"), new Var("y")), new Num(2));
 System.out.println(e.differentiate("x"));
 // the result is:
 // (((x + y) ^ 2.0) * (((1.0 + 0.0) * (2.0 / (x + y))) + (0.0 * log(e, (x + y)))))
@@ -206,7 +206,7 @@ System.out.println(e.differentiate("x").simplify());
 // the result is:
 // (((x + y) ^ 2.0) * (2.0 / (x + y)))
 
-e = new Pow(new Variable("e"), new Variable("x"));
+e = new Pow(new Var("e"), new Var("x"));
 System.out.println(e.differentiate("x"));
 // ((e ^ x) * ((0.0 * (x / e)) + (1.0 * log(e, e))))
 System.out.println(e.differentiate("x").simplify());
@@ -250,8 +250,8 @@ Note that unlike in the previous section, in the more advanced simplifications w
 work only at the `Expression` level: for example when simplifying (x^y)^z, is it not sufficient
 for the outer Expression `Pow(Pow(x,y), z)` to know that the inner `Pow(x,y)` is an Expression -- we want to give special treatment to inner expressions of type `Pow`. For this, we can use the `instanceof` keyword:
 ```java
-Expression e = new Variable("x");
-if (e instanceof Variable) {
+Expression e = new Var("x");
+if (e instanceof Var) {
    // something
 } else {
   // ...
