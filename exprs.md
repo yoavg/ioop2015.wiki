@@ -130,6 +130,6 @@ following hierarchy:
 
 Try to put shared code in the base classes instead of the leaf classes. Example for candidate methods
 that can be in the base classes are `double evaluate()` and `List<String> getVariables()`.
-You can add whatever non-public methods you want to the base or to the non-abstract classes in order to help with code sharing.
+You can add whatever non-public methods you want to the class hierarchy in order to help with code sharing.
 
 
