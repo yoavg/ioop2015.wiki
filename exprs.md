@@ -2,7 +2,7 @@
 
 In this assignment we will put aside our game for a little while, and delve instead
 into the magical world of mathematics. We will implement a system that can represent
-complex mathematical expressions that include variables, evaluate their values
+nested mathematical expressions that include variables, evaluate their values
 for specific variable assignments, differentiate them, and simplify the results.
 
 In doing so we will work in a recursive framework, see some more examples of
@@ -19,7 +19,7 @@ sin(((2x + y) * 4)^x)
 
 Where the `^` symbol denotes the "power" operator, and `x` and `y` are variables.
 
-Note that this relatively complex expression is composed of atomic expressions which are either binary or unary, arranged in a tree structure. The expression itself is the root of the tree.
+Note that this somewhat complicated expression is composed of atomic expressions which are either binary or unary, arranged in a tree structure. The expression itself is the root of the tree.
 
 The unary expressions are:
 
@@ -86,7 +86,20 @@ x
 y
 ```
 
-* Evaluate its value for a given variable assignment:
+* Assign values to variables:
+```java
+Expression e3 = e2.assign("y", e2);
+System.out.println(e3);
+// (x + ((x + y)^2))^2
+e3 = e3.assign("x", new Num(1))
+System.out.println(e3);
+// (1 + ((1 + y)^2))^2
+```
+
+In the first `assign` the variable `y` was assigned the Expression `(x+y)^2`, while in the
+second `assign` the variable `x` was assigned the Expression `1`.
+
+* Evaluate its value for a given variable assignment to numbers:
 ```java
 Map<String, Double> assignment = new TreeMap<String, Double>();
 assignment.put("x", 2);
@@ -120,6 +133,11 @@ public interface Expression {
 
    // Returns a nice string representation of the expression.
    String toString();
+
+   // Returns a new expression in which all occurrences of the variable
+   // var are replaced with the provided expression (Does not modify the
+   // current expression).
+   Expression assign(String var, Expression expression)
 }
 ```
 
@@ -142,7 +160,9 @@ The implementation will make heavy use of recursion. For example, in order to ev
 
 In order to make it easier to create expressions, add also constructors that provide "shortcuts" for creating the `Num` and `Var` classes. For example, instead of writing `new Plus(new Var("x"), new Num(5))` we would like to be able to write `new Plus("x", 5)` and get the same resulting expression. 
 
-* You should also implement the abstract base classes `BaseExpression`, `UnaryExpression` and `BinaryExpression`, and have the different expression classes inherit from them, according to the
+**Class Hierarchy**
+
+You should also implement the abstract base classes `BaseExpression`, `UnaryExpression` and `BinaryExpression`, and have the different expression classes inherit from them, according to the
 following hierarchy:
 
 @@@TODO - class diagram @@@
