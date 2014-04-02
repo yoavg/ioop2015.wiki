@@ -159,6 +159,8 @@ For example:
 Expression e = new Pow(new Var("x"), new Num(4));
 Expression de = e.differentiate("x");
 System.out.println(de); // we expect to see (4*x)^3
+// but seeing: ((x ^ 4.0) * ((1.0 * (4.0 / x)) + (0.0 * log(e, x))))
+// is also fine, as it is equivalent (we will improve it in the next part).
 ```
 
 If your calclus is a bit rusty, the [Wikipedia page for differentiation rules]( http://en.wikipedia.org/wiki/Differentiation_rules) has a useful summary.
