@@ -165,7 +165,7 @@ In order to make it easier to create expressions, add also constructors that pro
 You should also implement the abstract base classes `BaseExpression`, `UnaryExpression` and `BinaryExpression`, and have the different expression classes inherit from them, according to the
 following hierarchy:
 
-@@@TODO - class diagram @@@
+![UML class diagram](images/expes-classes.png)
 
 Try to put shared code in the base classes instead of the leaf classes. Example for candidate methods
 that can be in the base classes are `double evaluate()` and `List<String> getVariables()`.
