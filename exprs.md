@@ -176,7 +176,7 @@ Then, go ahead and implement the rest of the expression classes.
 
 ### Test your code
 
-Create a class with a `main` method that creates some nested expressions (for example `Expression e` and then prints them, evaluates them, and asks for the variables in them).
+Create a class with a `main` method that creates some nested expressions (for example `Expression e` as defined above) and then prints them, evaluates them, and asks for the variables in them).
 
 ## Part 2 -- Automatic Differentitation
 
