@@ -1,0 +1,22 @@
+graph {
+sin [label="Expression"] ;
+pow [label="Expression"] ;
+mul1 [label="Expression"] ;
+plus1 [label="Expression"] ;
+mul2 [label="Expression"] ;
+num2 [label="Expression"] ;
+num4 [label="Expression"] ;
+vx1 [label="Expression"];
+vx2 [label="Expression"];
+vy [label="Expression"];
+
+sin -- pow
+pow -- mul1
+pow -- vx2
+mul1 -- plus1
+mul1 -- num4
+plus1 -- mul2
+plus1 -- vy
+mul2 -- num2
+mul2 -- vx1
+}
