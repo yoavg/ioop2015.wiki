@@ -114,6 +114,8 @@ Once we have an expression, we would like to be able to:
 
 In the first part,we begin with a simple interface called `Expression`:
 
+(this interface uses [generics](Generics) and [map](Map))
+
 ```java
 public interface Expression {
    // Evaluate the expression using the variable values provided
