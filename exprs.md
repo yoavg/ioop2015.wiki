@@ -97,7 +97,7 @@ Once we have an expression, we would like to be able to:
    In the first `assign` the variable `y` was assigned the Expression `(x+y)^2`, while in the
    second `assign` the variable `x` was assigned the Expression `1`.
 
-* **Evaluate its value for a given variable assignment to numbers:**
+* **Evaluate its value for a given variable assignment to numbers:** (this example uses a [mapping](Map))
    ```java
    Map<String, Double> assignment = new TreeMap<String, Double>();
    assignment.put("x", 2);
@@ -107,7 +107,7 @@ Once we have an expression, we would like to be able to:
    ```
    Should print `The result is: 36`
 
-   In this last example, we make use of the `Map` interface for mapping keys to values. You can read more about it [here](Map). We created a map called `assignment` mapping the value `"x"` to `2` and the value
+   In this last example, we make use of the `[Map](Map)` interface for mapping keys to values. We created a map called `assignment` mapping the value `"x"` to `2` and the value
    `"y"` to `4`, and then evaluated the expression `e2` with these values, resulting in (2 + 4)^2, which is 36.
 
 ### What you need to implement
