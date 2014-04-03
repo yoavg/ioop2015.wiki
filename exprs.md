@@ -71,7 +71,7 @@ Once we have an expression, we would like to be able to:
    ```
    Should print ```((x + y)^2)```
 
-* **Ask about the variables in the expression:**
+* **Ask about the variables in the expression:** (this example uses [generics](Generics))
    ```java
    List<String> vars = e2.getVariables();
    for (String v : vars) {
