@@ -302,6 +302,10 @@ if (e instanceof Var) {
 }
 ```
 
+It is usually **not ok** to use `instanceof` in object-oriented code, but in this particular problem,
+it is really very hard to avoid it. So we allow its use in this case. (An alternative would be to add methods such as "`isPower()`", "`isPlus()`" and so on to the interface and checking on them instead of using
+`instanceof`, but this is not really "solving" the problem).  
+
 **Hint:** the third simplification we suggest relies on the distributive and associative rules.
 You may want to create other types of expressions (not necessarily binary) in order to help with the simplification process.
 In general, you can create any number of extra classes or interfaces that may help you achieve your
@@ -331,7 +335,6 @@ Your makefile should have a `run` target to run the ExpressiosTest main class.
 Same as above, but also submit:
 * A text file (NOT .doc, plain ascii English text) called README.txt describing the kinds of simplifications you did and the approach you took to do them.
 * A file called SimplificationDemo.java with a main that demonstrates your simplification (and prints out pairs of non-simplified and simplified expressions).
- 
-  did 
+* Your makefile should include a target called "bonus" that will run your SimplificationDemo class.
  
 
