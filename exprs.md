@@ -304,13 +304,34 @@ if (e instanceof Var) {
 
 **Hint:** the third simplification we suggest relies on the distributive and associative rules.
 You may want to create other types of expressions (not necessarily binary) in order to help with the simplification process.
+In general, you can create any number of extra classes or interfaces that may help you achieve your
+goal.
 
 ## What to submit:
 
-@@@
+Your code should include at least the following classes, interfaces and abstract classes:
+`Num`, `Var`, `Sin`, `Cos`, `Neg`, `Plus`, `Minus`, `Mult`, `Div`, `Pow`, `Log`.
+`Expression`, `BinaryExpression`, `UnaryExpression`.
+
+You should also include a class called `ExpressionsTest` including a `main` method that
+will:
+1. Create the expression (2*x) + (sin(4*y)) + (e^x).
+2. Print the expression.
+3. Print the value of the expression with (x=2,y=0.25,e=2.17). 
+4. Print the differentiated expression according to `x`.
+5. Print the value of the differentiated expression according to x with the assignment above.
+6. Print the simplified differentiated expression.
+
+Each printing should be performed on its own line, do not add extra text, and do not add spaces between the lines.
+
+Your makefile should have a `run` target to run the ExpressiosTest main class.
 
 ### If you did the bonus:
 
-@@@
+Same as above, but also submit:
+* A text file (NOT .doc, plain ascii English text) called README.txt describing the kinds of simplifications you did and the approach you took to do them.
+* A file called SimplificationDemo.java with a main that demonstrates your simplification (and prints out pairs of non-simplified and simplified expressions).
+ 
+  did 
  
 
