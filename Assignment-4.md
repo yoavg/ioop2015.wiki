@@ -1,3 +1,5 @@
+Due date: April 21, 2014
+
 ## Mathematical Expressions, Automatic Differentiation and Algebraic Simplification
 
 In this assignment we will put aside our game for a little while, and delve instead
