@@ -319,6 +319,7 @@ Your code should include at least the following classes, interfaces and abstract
 
 You should also include a class called `ExpressionsTest` including a `main` method that
 will:
+
 1. Create the expression (2*x) + (sin(4*y)) + (e^x).
 2. Print the expression.
 3. Print the value of the expression with (x=2,y=0.25,e=2.17). 
