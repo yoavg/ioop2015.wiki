@@ -1,4 +1,4 @@
-Due date: April 21, 2014
+Due date: April 27, 2014
 
 ## Mathematical Expressions, Automatic Differentiation and Algebraic Simplification
 
