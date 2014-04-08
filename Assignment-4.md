@@ -61,7 +61,7 @@ Note that all the nodes in the tree are expressions (according to the `Expressio
 Similarly, we could represent `(x + y)^2` as:
 
 ```java
-Expression e2 = new Pow(new Plus(new Var("x"), new Var("y")), new Num("2"));
+Expression e2 = new Pow(new Plus(new Var("x"), new Var("y")), new Num(2));
 ```
 
 Once we have an expression, we would like to be able to:
