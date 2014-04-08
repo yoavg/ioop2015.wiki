@@ -109,7 +109,7 @@ Once we have an expression, we would like to be able to:
    ```
    Should print `The result is: 36`
 
-   In this last example, we make use of the `[Map](Map)` interface for mapping keys to values. We created a map called `assignment` mapping the value `"x"` to `2` and the value
+   In this last example, we make use of the [Map](Map) interface for mapping keys to values. We created a map called `assignment` mapping the value `"x"` to `2` and the value
    `"y"` to `4`, and then evaluated the expression `e2` with these values, resulting in (2 + 4)^2, which is 36.
 
 ### What you need to implement
