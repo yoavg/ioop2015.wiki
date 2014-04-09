@@ -271,6 +271,8 @@ You need to support the following simplifications:
 * log(x, x) = 1
 * an expression without variables evaluates to its result. `((2*8)-6)^2 => 100`.
 
+Note that X here stands for **any** expression, not just a variable. In particular `log(x,x) = 1` and `x - x = 0` should work for any case where the two arguments are equal to each other.
+
 These should be recursive, so that, for example: `(log(9x, 9x)*2y) => 2y`
 and `((3+6)*x + (4x * sin(0))) => 9x`.
 
