@@ -265,7 +265,7 @@ You need to support the following simplifications:
 * x + 0 = x
 * x / x = 1
 * X / 1 = x
-* X - 0 = 0
+* X - 0 = X
 * 0 - X = -X
 * X - X = 0
 * log(x, x) = 1
