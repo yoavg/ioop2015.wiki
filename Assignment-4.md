@@ -326,7 +326,7 @@ will:
 
 1. Create the expression (2*x) + (sin(4*y)) + (e^x).
 2. Print the expression.
-3. Print the value of the expression with (x=2,y=0.25,e=2.17). 
+3. Print the value of the expression with (x=2,y=0.25,e=2.71). 
 4. Print the differentiated expression according to `x`.
 5. Print the value of the differentiated expression according to x with the assignment above.
 6. Print the simplified differentiated expression.
