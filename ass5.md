@@ -184,7 +184,8 @@ and will remove balls that hit it.
 With some more effort, you could also add a special kind of block that will introduce
 a new ball whenever it is being hit.
 
-You can do these things quite easily without changing the implementation of Block. How?
+You can do these things quite easily without changing the implementation of Block.
+How?
 
 (you are not required to actually implement this, but think of how you could implement
  it if we asked you to)
