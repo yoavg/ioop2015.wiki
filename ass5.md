@@ -408,6 +408,7 @@ public class Game implements Animation {
    }
    // ...
 }
+```
 
 Complete this change, and verify that your game still works as it did before.
 
