@@ -11,6 +11,7 @@ We will be adding the following capabilities:
 * Keeping score.
 * Keeping track of number of lives.
 * Supporting multiple levels.
+* a few additional features.
 
 In terms of object-oriented techniques, the main new technique we will be using is the `Listener` pattern (also called `Observer`).  You can also use inheritance if you find use for it.
 
@@ -112,6 +113,9 @@ This is needed because we may be calling the removeHitListener or the addHitList
 method inside the notifyHit method. This means that the hitListeners list will be
 changed while it is being iterated -- which will cause an exception. For this reason,
 we chose to perform the iteration on a copy of the list instead.
+
+(You probably want to do the same when iterating over the elements of the
+SpriteCollection and GameEnvironment classes)
 ```
 
 ### Simple test
@@ -245,6 +249,8 @@ We would like to display the scores at the top of the screen, similar to the fol
 
 Displaying a score is achieved by creating a sprite called `ScoreIndicator` which will be in charge of displaying the current score. The ScoreIndicator will hold a reference to the scores counter, and will be added to the game as a sprite positioned at the top of the screen.
 
+Notice how value of the scores counter is updated by the ScoreTrackingListener and displayed by the ScoreIndicator, and that the ScoreIndicator doesn't even know that the ScoreTrackingListener exists, and vice versa.
+
 Run a game and verify that the score is being displayed and updated as blocks are being hit and removed.
 
 ## Part 4 -- Multpile Lives
@@ -277,17 +283,218 @@ Run a game with 4 lives and 2 balls in each life. Verify that lives decrease whe
 
 We will now perform some code reorganization which will be useful soon.
 
-### Extracting the Loop code from Game to its own class.
+### Extracting the Animation Loop code from Game to its own class
 
-@@ TODO
+A central component of the Game class is the main loop in the `playOneTurn()` method.
 
-### A few seconds to breath.
+Recall, the loop probably looks something like this:
 
-@@ TODO
+```java
+public void playOneTurn() {
+   //...
+   while (true) {
+      long startTime = System.currentTimeMillis(); // timing
+      DrawSurface d = gui.getDrawSurface();
+
+      // game-specific logic
+      this.sprites.drawAllOn(d);
+      this.sprites.notifyAllTimePassed();
+
+      // stopping condition
+      if (this.ballsCounter.getValue() == 0) {
+         break;
+      }
+      if (this.remainingBlocks.getValue() == 0) {
+         break;
+      }
+      
+      gui.show(d);
+      long usedTime = System.currentTimeMillis() - startTime;
+      long milliSecondLeftToSleep = 50 - usedTime;
+      if (milliSecondLeftToSleep > 0) {
+          sleeper.sleepFor(milliSecondLeftToSleep);
+      }
+   }
+}
+```
+
+The loop combines game-specific logic (like displaying the sprites and notifying them time has passed, and keeping track of the number of balls and blocks) with frame-rate and time-tracking code. In addition, this loop in Game requires for game to know the GUI object, and we would like to avoid this if possible (the Game should not care about the GUI which is used to display it, all it should care about is the DrawSurface it is drawing on).
+
+We would like to separate the GUI and frame-rate management code (which is general, and can be used in other places) from the actual loop body (which is specific to the Game class). By separating the loop management from the game logic in the loop body, we will be able to re-use the loop in many different places.
+
+One way to achieve this kind of separation is by using _template methods_:
+
+```java
+public void playOneTurn() {
+   //...
+   while (!this.shouldStop()) { // shouldStop() is in charge of stopping condition.
+      long startTime = System.currentTimeMillis(); // timing
+      DrawSurface d = gui.getDrawSurface();
+
+      this.doOneFrame(d); // doOneFrame(DrawSurface) is in charge of the logic.
+      
+      gui.show(d);
+      long usedTime = System.currentTimeMillis() - startTime;
+      long milliSecondLeftToSleep = 50 - usedTime;
+      if (milliSecondLeftToSleep > 0) {
+          sleeper.sleepFor(milliSecondLeftToSleep);
+      }
+   }
+}
+```
+
+Here the main loop includes only the gui and frame-management code, while the game-specific
+logic and stopping conditions are handled in the `void doOneFrame(DrawSurface d)` and `boolean shouldStop()` methods (which could be abstract, and differ from class to class).
+
+One shortcoming of the template-method pattern is that it forces us to use inheritance. We will instead choose a different solution, based on _composition_.
+
+
+First, we will take the template-methods and put them in an interface called `Animation`.
+```java
+public interface AnimationLoop {
+   public void doOneFrame(DrawSurface d);
+   public boolean shouldStop();
+}
+```
+
+Next, we will put the looping code in its own class, which we will call `AnimationRunner`.
+
+```java
+public class AnimationRunner {
+   private GUI gui;
+   // ...
+   public void run(Animation animation) {
+      while (!animation.shouldStop()) {
+         long startTime = System.currentTimeMillis(); // timing
+         DrawSurface d = gui.getDrawSurface();
+
+         animation.doOneFrame(d);
+         
+         gui.show(d);
+         long usedTime = System.currentTimeMillis() - startTime;
+         long milliSecondLeftToSleep = 50 - usedTime;
+         if (milliSecondLeftToSleep > 0) {
+             this.sleeper.sleepFor(milliSecondLeftToSleep);
+         }
+      }
+   }
+}
+```
+
+The AnimationRunner takes an Animation object and runs it. Now, we implement the task-specific information in the Animation object, and run it using the loop in the AnimationRunner class.
+
+We can now change the code of the Game class work with the AnimationRunner. We will make Game implement the `Animation` interface, and change `playOneTurn` to use the `AnimationRunner` to drive the Game.
+
+```java
+public class Game implements Animation {
+   private AnimationRunner runner;
+   private boolean running;
+   // ...
+   public boolean shouldStop() { !this.running; }
+   public void doOneFrame(DrawSurface d) {
+      // the logic from the previous playOneTurn method goes here.
+      // the `return` or `break` statements should be replaced with
+      // this.running = false;
+   }
+   
+   public void playOneTurn() {
+      this.createBallsOnTopOfPaddle(); // or a similar method
+      this.running = true;
+      // use our runner to run the current animation -- which is one turn of
+      // the game.
+      this.runner.run(this);
+   }
+   // ...
+}
+
+Complete this change, and verify that your game still works as it did before.
+
+### Give me a break
+
+Now that we have the `Animation` interface and `AnimationRunner` class, lets put them to good use. We will begin by adding an option to pause the game when pressing the `p` key. We will do this by creating a new kind of `Animation`, called `PauseScreen`.  It is a very simple animation, that will display a screen with the message `paused -- press space to continue` until a key is pressed.
+
+```java
+public class PauseScreen implements Animation {
+   private KeyboardSensor keyboard;
+   private boolean stop;
+   public PauseScreen(KeyboardSensor k) {
+      this.keyboard = k;
+      this.stop = false;
+   }
+   public void doOneFrame(DrawSurface d) {
+      d.drawText(10, d.getHeight() / 2, "paused -- press space to continue", 48);
+      if (this.keyboard.isPressed(this.keyboard.SPACE_KEY)) { this.stop = true; }
+   }
+   public boolean shouldStop() { return this.stop; }
+}
+```
+
+We will now add the following lines to the `doOneFrame` method of `Game`:
+```java
+public class Game ... {
+   // ...
+   public void doOneFrame(DrawSurface d) {
+      // ...
+      if (this.keyboard.isPressed("p")) {
+         this.runner.run(new PauseScreen(this.keyboard));
+      }
+   }
+   // ...
+}
+```
+
+In the game, when we identify the key `p` being pressed, we start running the PauseScreen animation instead of the Game one. The Game animation will resume as soon as we will return from the PauseScreen animation.
+
+Make sure your game works and supports pausing and resuming.
+
+### 3... 2... 1... GO
+
+At the beginning of a level, and after a player loses a life, we would like to have a few seconds of wait before the game starts. The feature we will add now is an on-screen countdown from 3 to 1, which will show up at the beginning of each turn. Only after the countdown reaches zero, things will start moving and we will start with the game play.
+
+To do this, we will implement a `CountdownAnimation` and run it before the game at each turn.
+
+```java
+   public void playOneTurn() {
+      this.createBallsOnTopOfPaddle(); // or a similar method
+      this.runner.run(new CountdownAnimation(...)); // countdown before turn starts.
+      // use our runner to run the current animation -- which is one turn of
+      // the game.
+      this.running = true;
+      this.runner.run(this);
+   }
+```
+
+Unlike the PauseScreen animation, The CountdownAnimation should display the counting **on top** of the game screen itself, so that the player will know what to expect when the game starts. For this reason, we pass the SpriteCollection to the CountdownAnimation constructor.
+
+```java
+// The CountdownAnimation will display the given gameScreen,
+// for numOfSeconds seconds, and on top of them it will show
+// a countdown from countFrom back to 1, where each number will
+// appear on the screen for (numOfSeconds / countFrom) secods, before
+// it is replaced with the next one.
+public class CountdownAnimation implements Animation {
+   public CountdownAnimation(double numOfSeconds,
+                             int countFrom,
+                             SpriteCollection gameScreen) { ... }
+   public void doOneFrame(DrawSurface d) { ... }
+   public void shouldStop() { ... }
+}
+```
+
+Implement the CountdownAnimation and add it to the game. Use a countdown from 3 that lasts 2 seconds.  Make sure everything works.
 
 ## Part 6 -- Multiple Levels
 
-@@ TODO
+Our game only has one level. We will now add support for multiple levels: whenever we clear all the blocks on one level, we move to another, more challenging one.  The lives and the scores should carry on from level to level.  If we finish the last level, we win the game.
+
+Levels can differ by:
+* The background color.
+* The number of balls at each turn.
+* The initial angle and speed of the balls.
+* The paddle size and speed.
+* and, of course, the number of blocks and their layout.
+
+In addition, each level will have a name (such as "Level 1" or "My Cool Level") which will be displayed at the top of the screen.
 
 ### Rename Game to GameLevel.
 
@@ -298,21 +505,107 @@ In general, whenever we realize that we chose a wrong name for a class or an int
 
 ### The LevelInformation interface
 
-@@ TODO
+The `LevelInformation` interface specifies the information required to fully describe a level:
 
-the interface
+```java
+public interface LevelInformation {
+   int numberOfBalls();
+   int initialBallsSpeed();
+   int initialBallsAngle();
+   int paddleSpeed();
+   int paddleWidth();
+   // the level name will be displayed at the top of the screen.
+   String levelName();
+   // draws the background of the level
+   void drawBackground(DrawSurface d);
+   // The Blocks that make up this level, each block contains
+   // its size, color and location.
+   List<Block> blocks();
+   // Number of levels that should be removed
+   // before the level is considered to be "cleared".
+   // This number should be <= blocks.size();
+   int numberOfBlocksToRemove();
+}
+```
 
-initalization
+Create 4 classes implementing the LevelInformation interface. The classes should correspond
+to the following layouts:
+
+@@@ TODO pictures of 4 levels @@@
+
+### Initialize the GameLevel based on LevelInformation
+
+Change the constructor of the `GameLevel` class to accept a LevelInformation as a parameter.
+
+Change the `initialize()` (and other) methods of the `GameLevel` class to create the blocks, balls, paddle, etc based on the supplied LevelInformation.
+
+Check that things work: start by playing a single level each time. Modify you `main()` method to create a LevelInformation, pass it to GameLevel, and then run the GameLevel.  Verify that you get different behaviors from the game if you supply a different LevelInformation objects to the GameLevel.
 
 ### The GameFlow class
 
+Now that we can support different level layouts, we will add support for moving from one level to the next.  For this, we will create a new class called `GameFlow`. This class will be in charge of creating the differnet levels, and moving from one level to the next.
+
+```java
+public class GameFlow {
+
+   public GameFlow(AnimationRunner ar, KeyboardSensor ks, ...) { ... }
+
+   public void runLevels(List<LevelInformation> levels) {
+      // ...
+      for (LevelInformation levelInfo : levels) {
+
+         GameLevel level = new Level(levelInfo,
+               this.keyboardSensor,
+               this.animationRunner,
+               ...);
+
+         level.initialize();
+
+         while (level has more blocks and player has more lives) {
+            level.playOneTurn();
+         }
+
+         if (no more lives) {
+            break;
+         }
+
+      }
+   }
+}
+
+```
+
+Complete the code in the GameFlow class, and create a class with a `main` method that will
+create a GameFlow and run it with the list of four LevelInformation created above.
+
 ### Loose-ends
 
-The _score_ and _lives_ should be kept across levels, throughout the entire game. They should be created and kept at the GameFlow, not the GameLevel, and only passed to the game level as parameters so it could update them.
+The _score_ and _lives_ should be kept across levels, throughout the entire game. They should be created and kept at the GameFlow, not the GameLevel, and only passed to the game level as parameters so it could update them.  Make sure that this is indeed the case, and the the score and lives are kept across different levels.
 
 ## Part 7 -- End Screen
 
+As a last touch, we will add an "end screen" to the game. Once the game is over (either the player run out of lives or managed to clear all the levels), we will display the final score.
+If the game ended with the player losing all his lives, the end screen should display the message "Game Over. Your score is X" (X being the final score). If the game ended by clearing all the levels, the screen should display "You Win! Your score is X".
+
+The "end screen" should persist until the space key is pressed. After the space key is pressed, your program should terminate.
+
+Add the needed code in order to support this feature.
 
 ## Finally
 
+Put all the pieces together and create a fully-functioning game!
+
+Create a class called `Ass5Game` with a main method that starts a game with four levels, that supports all of the features described above.
+
+Your game should behave similar to the following example: [ass5example.jar](data/ass5example.jar). In order to run the example, download it to your computer, and then type (at the consolce) `java -jar ass5example.jar`.
+
+The size of the screen should be `800 x 600`.
+
 ## What to Submit
+
+Submit all the classes and interfaces described above.
+
+Your `compile` target should compile all the classes.
+Your single `run` target should run the main in the `Ass5Game` class.
+
+Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
