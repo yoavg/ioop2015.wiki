@@ -147,5 +147,5 @@ public class BlockRemover implements HitNotifier {
 
 Implement the BlockRemover, and modify the Game class to contain a member of type BlockRemover, and add this member as a listener to all the blocks.
 Run a game, and verify that blocks that reach 0 hit-points are indeed being removed.
-Now, change the `run()` method of Game so that it exits (`return`s) when no more blocks are available. Run a game and verify that it works.
+Now, change the `run()` method of Game so that it will exit (`return`) when no more blocks are available. Run a game and verify that it works.
 
