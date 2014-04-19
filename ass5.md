@@ -105,7 +105,14 @@ public class Block implements Collidable, Sprite, HitNotifier {
 
 ```
 
-<div style="background-color:#EADCAE;">test</div>
+```
+NOTE: why did we copy all the elements before iterating in the notifyAll method?
+---------------------------------------------------------------------------------
+This is needed because we may be calling the removeHitListener or the addHitListener
+method inside the notifyHit method. The means that the hitListeners list will be changed
+while it is being iterated -- which will cause an exception. For this reason, we chose
+to perform the iteration on a copy of the list instead.
+```
 
 ### Simple test
 In order to see if our listener is working, lets implement a simple HitListener that prints a message to the screen whenever a block is hit.
