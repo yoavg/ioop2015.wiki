@@ -6,8 +6,8 @@ We will continue where we left of on [Assignment-3], so please re-read that assi
 
 We will be adding the following capabilities:
 
-* "Killing" the player when all the balls fall of the screen.
 * Removing blocks when they are hit.
+* "Killing" the player when all the balls fall of the screen.
 * Keeping score.
 * Keeping track of number of lives.
 * Supporting multiple levels.
@@ -139,8 +139,12 @@ public class BlockRemover implements HitNotifier {
    private Game game;
    private int removedBlocks;
 
+   // Blocks that are hit and reach 0 hit-points should be removed
+   // from the game. Remember to remove this listener from the block
+   // that is being removed from the game.
    public void hitEvent(Block beingHit, Ball hitter) { ... }
 
+   // Returns the number of blocks that were removed so far.
    public int numOfRemovedBlocks() { ... }
 }
 ```
@@ -149,3 +153,39 @@ Implement the BlockRemover, and modify the Game class to contain a member of typ
 Run a game, and verify that blocks that reach 0 hit-points are indeed being removed.
 Now, change the `run()` method of Game so that it will exit (`return`) when no more blocks are available. Run a game and verify that it works.
 
+## Part 2 -- "Killing" the player when all the balls fall from the screen
+
+Now that we can remove blocks, it is time to make the game more "fair" and allow the player
+to "die" as well. We will need to identify when a ball reaches the bottom of the screen, and remove it from the game. When all the balls reach the bottom of the screen, we need to end the game (return from the `run` method).
+
+We will again use the Listener pattern. We will create a class called `BallsTracker` that will keep track of the number of availabe balls. The `BallsTracker` will implement the `HitListener` interface, so that it will be notified when balls hit the "death region" at the bottom of the screen. Whenever this happens, the BallsTracker will remove the ball from the game (you will need to add a `removeFromGame(Game g)` method to Ball) and update its number of available balls.
+
+We will need a Block that will sit at (or slightly below) the bottom of the screen, and will notify the BallsTracker whenever a balls hits it (meaning whenever the ball falls of the screen).
+
+### What to do
+
+Implement the strategy described above:
+
+* Implement the `BallsTracker` class and add an object of this class as a member of `Game`.
+* Put a death-region block at (or below) the bottom of the screen, and make sure to register the BallsTracker class as a listener of the death-region.
+* Update the `run()` method of `Game` so that it will exit (`return`) when there are either no more blocks or no more balls.
+
+Start a Game with 3 balls, and verify that the balls are ideed removed from the game when
+they hit the death-region at the bottom of the screen, and that the game exits when all the
+balls fall of the bottom of the screen.
+
+```
+An Opportunity
+--------------
+If you are adventerous and want your game to be even harder than it currently is,
+you could create a special "killing block" that will sit among the regular blocks
+and will remove balls that hit it.
+
+With some more effort, you could also add a special kind of block that will introduce
+a new ball whenever it is being hit.
+
+You can do these things quite easily without changing the implementation of Block. How?
+
+(you are not required to actually implement this, but think of how you could implement
+ it if we asked you to)
+```
