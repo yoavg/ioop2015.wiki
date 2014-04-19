@@ -105,6 +105,8 @@ public class Block implements Collidable, Sprite, HitNotifier {
 
 ```
 
+<div style="background-color:#EADCAE;">test</div>
+
 ### Simple test
 In order to see if our listener is working, lets implement a simple HitListener that prints a message to the screen whenever a block is hit.
 

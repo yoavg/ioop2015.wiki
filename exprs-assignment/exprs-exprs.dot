@@ -1,14 +1,14 @@
 graph {
-sin [label="Expression"] ;
-pow [label="Expression"] ;
-mul1 [label="Expression"] ;
-plus1 [label="Expression"] ;
-mul2 [label="Expression"] ;
-num2 [label="Expression"] ;
-num4 [label="Expression"] ;
-vx1 [label="Expression"];
-vx2 [label="Expression"];
-vy [label="Expression"];
+sin [label="Expression",style="filled"] ;
+pow [label="Expression",style="filled"] ;
+mul1 [label="Expression",style="filled"] ;
+plus1 [label="Expression",style="filled"] ;
+mul2 [label="Expression",style="filled"] ;
+num2 [label="Expression",style="filled"] ;
+num4 [label="Expression",style="filled"] ;
+vx1 [label="Expression",style="filled"];
+vx2 [label="Expression",style="filled"];
+vy [label="Expression",style="filled"];
 
 sin -- pow
 pow -- mul1
