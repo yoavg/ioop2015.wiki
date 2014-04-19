@@ -1,8 +1,10 @@
+# Block Removal, Lives, Scores and Multiple Levels
+
 ## Introduction
 
 In this assignment we are back to working on the Arkanoid game.
 
-We will continue where we left of on [Assignment-3], so please re-read that assignment (and your code for it) if you are not sure about the details.
+We will continue where we left of on [Assignment 3](Assignment-3), so please re-read that assignment (and your code for it) if you are not sure about the details.
 
 We will be adding the following capabilities:
 
@@ -533,6 +535,16 @@ to the following layouts:
 
 @@@ TODO pictures of 4 levels @@@
 
+@@@ Level 1: 1 ball, one block with 1 hit point, ball goes directly to block. Name "Direct Hit"
+
+@@@ level 2: 10 balls, very wide paddle (almost entire screen) one row of blocks with 1 hit points). Name "Wide Easy"
+
+@@@ Level 3: like in assignment 3, green background, name "Green 3"
+
+@@@ Level 4: several rows of blocks, 3 balls, name "Final Four"
+
+Note that in the first layout ("Direct Hit") we expect the ball to fly directly to the single block and destroy it.
+
 ### Initialize the GameLevel based on LevelInformation
 
 Change the constructor of the `GameLevel` class to accept a LevelInformation as a parameter.
@@ -601,6 +613,15 @@ Your game should behave similar to the following example: [ass5example.jar](data
 
 The size of the screen should be `800 x 600`.
 
+Start the game with 7 lives.
+
+The countdown before each turn should start from 3 and last for 2 seconds.
+
+You should support pausing with the `p` key and resuming the game with the space key.
+
+If you want to make the pause and end-game screens nicer then our examples, feel free to
+do so!
+
 ## What to Submit
 
 Submit all the classes and interfaces described above.
@@ -609,3 +630,4 @@ Your `compile` target should compile all the classes.
 Your single `run` target should run the main in the `Ass5Game` class.
 
 Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
+
