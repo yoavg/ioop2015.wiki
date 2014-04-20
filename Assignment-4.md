@@ -335,6 +335,14 @@ Each printing should be performed on its own line, do not add extra text, and do
 
 Your makefile should have a `run` target to run the ExpressiosTest main class.
 
+**String representation rules**
+* Num can have floating point: `2.0`
+* Spaces and parenthesis in Binary +,-,*,/: `(x + y)`, `(x * y)`, `(x - y)`, `(x / y)`
+* Parenthesis (but no spaces) in ^: `(x^y)`
+* Space after comma in Log: `log(x, y)`
+* Neg: `(-x)`
+* Sin, Cos: `sin(x)`  (can have double parenthesis if they come from the inner expression)
+
 ### If you did the bonus:
 
 Same as above, but also submit:
