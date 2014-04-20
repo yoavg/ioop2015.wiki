@@ -124,24 +124,24 @@ SpriteCollection and GameEnvironment classes)
 In order to see if our listener is working, lets implement a simple HitListener that prints a message to the screen whenever a block is hit.
 
 ```java
-public class PrintingHitNotifier implements HitNotifier {
+public class PrintingHitListener implements HitListener {
    public void hitEvent(Block beingHit, Ball hitter) {
       System.out.println("A Block with " + beingHit.getHitPoints() + " points was hit.");
    }
 }
 ```
 
-Change the `initialize()` method of `Game` to create a `PrintingHitNotifier`, and add it to all the blocks that are being created.
+Change the `initialize()` method of `Game` to create a `PrintingHitListener`, and add it to all the blocks that are being created.
 Run a game and verify that you indeed see the message being printed to the console whenever a block is hit.
 
 ### Block removal
 
-It is about time to actually be removing blocks. We need a HitNotifier that will remove blocks that are being hit. This notifier needs to hold a reference to the Game object, in order to be able to remove blocks from it. We will also use the notifier to keep track of the remaining number of blocks, so that we could recognize when no more blocks are available.
+It is about time to actually be removing blocks. We need a HitListener that will remove blocks that are being hit. This notifier needs to hold a reference to the Game object, in order to be able to remove blocks from it. We will also use the notifier to keep track of the remaining number of blocks, so that we could recognize when no more blocks are available.
 
 ```java
 // a BlockRemover is in charge of removing blocks from the game, as well as keeping count
 // of the number of blocks that were removed.
-public class BlockRemover implements HitNotifier {
+public class BlockRemover implements HitListener {
    private Game game;
    private Counter removedBlocks;
 
@@ -193,14 +193,14 @@ Implement the strategy described above:
 * Add a `Counter` member to Game to keep track of the number of available balls.
 * Update the `run()` method of `Game` so that it will exit (`return`) when there are either no more blocks or no more balls.
 
-Start a Game with 3 balls, and verify that the balls are ideed removed from the game when
+Start a Game with 3 balls, and verify that the balls are indeed removed from the game when
 they hit the death-region at the bottom of the screen, and that the game exits when all the
 balls fall of the bottom of the screen.
 
 ```
 An Opportunity
 --------------
-If you are adventerous and want your game to be even harder than it currently is,
+If you are adventurous and want your game to be even harder than it currently is,
 you could create a special "killing block" that will sit among the regular blocks
 and will remove balls that hit it.
 
@@ -216,7 +216,7 @@ How?
 
 ## Part 3 -- Keeping track of scores
 
-We would like to be able keep a score - the player should receive some points whenever
+We would like to be able to keep a score - the player should receive some points whenever
 the ball hits a block. We will implement the following scoring rule: hitting a block is worth 5 points, and destroying a block is worth and additional 10 points. Clearning an entire level (destroying all blocks) is worth another 100 points.
 
 ### Keeping track of scores
@@ -262,7 +262,8 @@ At this stage we will add support for "lives". Currently, the game ends whenever
 * The game starts with k lives.
 * When all the balls fall from the screen:
    * one life is lost
-   * the paddle is removed to the center of the screen
+   * the paddle is moved to the center of the screen
+   * a new ball (or several balls) are created
    * the game continues
 * When the player has 0 lives, or when there are no more blocks, the game ends
 
@@ -513,8 +514,9 @@ The `LevelInformation` interface specifies the information required to fully des
 ```java
 public interface LevelInformation {
    int numberOfBalls();
-   int initialBallsSpeed();
-   int initialBallsAngle();
+   // The initial velocity of each ball
+   // Note that initialBallVelocities().size() == numberOfBalls()
+   List<Velocity> initialBallVelocities();
    int paddleSpeed();
    int paddleWidth();
    // the level name will be displayed at the top of the screen.
@@ -631,4 +633,3 @@ Your `compile` target should compile all the classes.
 Your single `run` target should run the main in the `Ass5Game` class.
 
 Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
-
