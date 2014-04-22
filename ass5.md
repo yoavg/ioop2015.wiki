@@ -612,7 +612,21 @@ Put all the pieces together and create a fully-functioning game!
 
 Create a class called `Ass5Game` with a main method that starts a game with four levels, that supports all of the features described above.
 
-Your game should behave similar to the following example: [ass5example.jar](data/ass5example.jar). In order to run the example, download it to your computer, and then type (at the consolce) `java -jar ass5example.jar`.
+When run without arguments, you should start a game with four levels that run one after the other.
+When run with additional arguments, the arguments should be treated as a list of level numbers to run, in the specified order. Discard (ignore) any argument which is not a number, or not in your levels range. 
+
+For example, running the game like this:
+```
+java Ass5Game 3
+```
+Will run a game with level 3.
+
+```
+java Ass5Game 1 3 2 1 9 1 bla 3 4 3
+```
+will run a game with the levels 1, 3, 2, 1, 1, 3, 4, 4.
+
+Your game should behave similar to the following example: [ass5example.jar](data/ass5example.jar). In order to run the example, download it to your computer, and then type (at the console) `java -jar ass5example.jar`.
 
 The size of the screen should be `800 x 600`.
 
