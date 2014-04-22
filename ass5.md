@@ -1,10 +1,14 @@
 # Block Removal, Lives, Scores and Multiple Levels
 
+**IMPORTANT:** For this assignment, we will be using an updated version of the [biuoop](http://u.cs.biu.ac.il/~89-111/biuoop/) package. Make sure to download and use [biuoop-1.2.jar](http://u.cs.biu.ac.il/~89-111/biuoop/biuoop-1.2.jar) instead of the old version (biuoop-1.1.jar).
+
 ## Introduction
 
 In this assignment we are back to working on the Arkanoid game.
 
 We will continue where we left of on [Assignment 3](Assignment-3), so please re-read that assignment (and your code for it) if you are not sure about the details.
+
+As in the previous assignments, the size of the screen should be `800 x 600`.
 
 We will be adding the following capabilities:
 
@@ -136,7 +140,8 @@ Run a game and verify that you indeed see the message being printed to the conso
 
 ### Block removal
 
-It is about time to actually be removing blocks. We need a HitListener that will remove blocks that are being hit. This notifier needs to hold a reference to the Game object, in order to be able to remove blocks from it. We will also use the notifier to keep track of the remaining number of blocks, so that we could recognize when no more blocks are available.
+Now that the infrastructure is in place, we move on to implementing the actual block removal.
+We need a HitListener that will remove blocks that are being hit. This notifier needs to hold a reference to the Game object, in order to be able to remove blocks from it. We will also use the notifier to keep track of the remaining number of blocks, so that we could recognize when no more blocks are available.
 
 ```java
 // a BlockRemover is in charge of removing blocks from the game, as well as keeping count
@@ -173,14 +178,17 @@ also be accessed from outside of the BlockRemover.
 Modify the Game class to include a member of type `Counter`, keeping track of the number of removed (or remaining) blocks.
 Implement the BlockRemover, create a BlockRemover object that holds a reference to the counter, and register the block remover object as a listener to all the blocks. 
 Run a game, and verify that blocks that reach 0 hit-points are indeed being removed.
-Now, change the `run()` method of Game so that it will exit (`return`) when no more blocks are available. Run a game and verify that it works.
+Now, change the `run()` method of Game so that it will exit (`return`) when no more blocks are available. Note that once you created a GUI window, your program will not terminate until you release/close the window. When you are done with your program and want to terminate, you should call the `gui.close()` method that will clear the GUI resources and close the window.
+
+
+Run a game and verify that it works.
 
 ## Part 2 -- "Killing" the player when all the balls fall from the screen
 
 Now that we can remove blocks, it is time to make the game more "fair" and allow the player
 to "die" as well. We will need to identify when a ball reaches the bottom of the screen, and remove it from the game. When all the balls reach the bottom of the screen, we need to end the game (return from the `run` method).
 
-We will again use the Listener pattern. We will create a HitListener called `BallRemover` that will be in charge of removing balls, and updating a availabe-balls counter. 
+We will again use the Listener pattern. We will create a HitListener called `BallRemover` that will be in charge of removing balls, and updating an availabe-balls counter. 
 Create a special block that will sit at (or slightly below) the bottom of the screen, and will function as a "death region".  Register the BallRemover as a listener of the death-region block, so that BallRemover will be notified whenever a ball hits the death-region.
 Whenever this happens, the BallRemover will remove the ball from the game (you will need to add a `removeFromGame(Game g)` method to Ball) and update the balls counter.
 
@@ -189,7 +197,7 @@ Whenever this happens, the BallRemover will remove the ball from the game (you w
 Implement the strategy described above:
 
 * Implement the `BallRemover`.
-* Put a death-region block at (or below) the bottom of the screen, and make sure to register the BallsTracker class as a listener of the death-region.
+* Put a death-region block at (or below) the bottom of the screen, and make sure to register the BallRemover class as a listener of the death-region.
 * Add a `Counter` member to Game to keep track of the number of available balls.
 * Update the `run()` method of `Game` so that it will exit (`return`) when there are either no more blocks or no more balls.
 
@@ -262,7 +270,7 @@ At this stage we will add support for "lives". Currently, the game ends whenever
 * The game starts with k lives.
 * When all the balls fall from the screen:
    * one life is lost
-   * the paddle is moved to the center of the screen
+   * the paddle is created (if it doesn't exist yet) and moved to the center of the screen
    * a new ball (or several balls) are created
    * the game continues
 * When the player has 0 lives, or when there are no more blocks, the game ends
@@ -281,6 +289,8 @@ This behavior will be implemented as follows:
    * If there are more lives left, call `playOneTurn` again, else exit (`return`). 
 
 Run a game with 4 lives and 2 balls in each life. Verify that lives decrease when all the balls fall from the screen, and that the game ends when all the lives are lost.
+
+Currently, there is no way to distinguish between the two end-game scenarios (winning by clearing all the blocks, or loosing by dropping all the balls). This will be addressed in part 7.
 
 ## Part 5 -- Reorganization and a small rest.
 
@@ -595,7 +605,7 @@ create a GameFlow and run it with the list of four LevelInformation created abov
 
 ### Loose-ends
 
-The _score_ and _lives_ should be kept across levels, throughout the entire game. They should be created and kept at the GameFlow, not the GameLevel, and only passed to the game level as parameters so it could update them.  Make sure that this is indeed the case, and the the score and lives are kept across different levels.
+The _score_ and _lives_ should be kept across levels, throughout the entire game. They should be created and kept at the GameFlow, not the GameLevel, and only passed to the game level as parameters so it could update them.  Make sure that this is indeed the case, and the score and lives are kept across different levels.
 
 ## Part 7 -- End Screen
 
