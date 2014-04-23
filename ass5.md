@@ -579,7 +579,7 @@ public class GameFlow {
       // ...
       for (LevelInformation levelInfo : levels) {
 
-         GameLevel level = new Level(levelInfo,
+         GameLevel level = new GameLevel(levelInfo,
                this.keyboardSensor,
                this.animationRunner,
                ...);
