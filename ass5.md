@@ -543,13 +543,17 @@ public interface LevelInformation {
 }
 ```
 
-Create 4 classes implementing the LevelInformation interface. The classes should correspond
-to the following layouts:
+### The Four Levels
 
-@@@ TODO pictures of 4 levels @@@
+Create 4 classes implementing the LevelInformation interface. The classes should correspond
+to the following layouts (notice also the level names displayed at the top):
+
 ![Level 1](ass5/level1.png)
+
 ![Level 2](ass5/level2.png)
+
 ![Level 3](ass5/level3.png)
+
 ![Level 4](ass5/level4.png)
 
 Note that in the first layout ("Direct Hit") we expect the ball to fly directly to the single block and destroy it.
