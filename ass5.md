@@ -1,3 +1,5 @@
+Due date: Sunday, 11 May, 23:59.
+
 # Block Removal, Lives, Scores and Multiple Levels
 
 **IMPORTANT:** For this assignment, we will be using an updated version of the [biuoop](http://u.cs.biu.ac.il/~89-111/biuoop/) package. Make sure to download and use [biuoop-1.2.jar](http://u.cs.biu.ac.il/~89-111/biuoop/biuoop-1.2.jar) instead of the old version (biuoop-1.1.jar).
