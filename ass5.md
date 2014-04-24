@@ -531,8 +531,8 @@ public interface LevelInformation {
    int paddleWidth();
    // the level name will be displayed at the top of the screen.
    String levelName();
-   // draws the background of the level
-   void drawBackground(DrawSurface d);
+   // Returns a sprite with the background of the level
+   Sprite getBackground();
    // The Blocks that make up this level, each block contains
    // its size, color and location.
    List<Block> blocks();
