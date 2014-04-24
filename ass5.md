@@ -547,14 +547,10 @@ Create 4 classes implementing the LevelInformation interface. The classes should
 to the following layouts:
 
 @@@ TODO pictures of 4 levels @@@
-
-@@@ Level 1: 1 ball, one block with 1 hit point, ball goes directly to block. Name "Direct Hit"
-
-@@@ level 2: 10 balls, very wide paddle (almost entire screen) one row of blocks with 1 hit points). Name "Wide Easy"
-
-@@@ Level 3: like in assignment 3, green background, name "Green 3"
-
-@@@ Level 4: several rows of blocks, 3 balls, name "Final Four"
+![Level 1](ass5/level1.png)
+![Level 2](ass5/level2.png)
+![Level 3](ass5/level3.png)
+![Level 4](ass5/level4.png)
 
 Note that in the first layout ("Direct Hit") we expect the ball to fly directly to the single block and destroy it.
 
@@ -636,7 +632,7 @@ java Ass5Game 1 3 2 1 9 1 bla 3 4 3
 ```
 will run a game with the levels 1, 3, 2, 1, 1, 3, 4, 4.
 
-Your game should behave similar to the following example: [ass5example.jar](data/ass5example.jar). In order to run the example, download it to your computer, and then type (at the console) `java -jar ass5example.jar`.
+Your game should behave similar to the following example: [ass5example.jar](ass5/ass5example.jar). In order to run the example, download it to your computer, and then type (at the console) `java -jar ass5example.jar`.
 
 The size of the screen should be `800 x 600`.
 
