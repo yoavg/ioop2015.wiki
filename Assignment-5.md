@@ -99,7 +99,7 @@ public class Block implements Collidable, Sprite, HitNotifier {
       List<HitListener> listeners = new ArrayList<HitListener>(this.hitListeners);
       // Notify all listeners about a hit event:
       for (HitListener hl : listeners) {
-         hl.notifyHit(this, hitter);
+         hl.hitEvent(this, hitter);
       }
    }
 
