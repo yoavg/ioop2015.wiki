@@ -240,11 +240,11 @@ blocks are being hit and removed.
 public class ScoreTrackingListener implements HitListener {
    private Counter currentScore;
    
-   public class ScoreTracker(Counter scoreCounter) {
-      this.currentScore = counter;
+   public ScoreTrackingListener(Counter scoreCounter) {
+      this.currentScore = ScoreCounter;
    }
 
-   void hitEvent(Block beingHit, Ball hitter) {
+   public void hitEvent(Block beingHit, Ball hitter) {
        ...
    }
 }
