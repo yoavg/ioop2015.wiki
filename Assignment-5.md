@@ -367,8 +367,8 @@ One shortcoming of the template-method pattern is that it forces us to use inher
 First, we will take the template-methods and put them in an interface called `Animation`.
 ```java
 public interface AnimationLoop {
-   public void doOneFrame(DrawSurface d);
-   public boolean shouldStop();
+   void doOneFrame(DrawSurface d);
+   boolean shouldStop();
 }
 ```
 
