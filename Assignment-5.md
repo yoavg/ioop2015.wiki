@@ -493,7 +493,7 @@ public class CountdownAnimation implements Animation {
                              int countFrom,
                              SpriteCollection gameScreen) { ... }
    public void doOneFrame(DrawSurface d) { ... }
-   public void shouldStop() { ... }
+   public boolean shouldStop() { ... }
 }
 ```
 
