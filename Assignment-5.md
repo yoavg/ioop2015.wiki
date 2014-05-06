@@ -636,7 +636,7 @@ Will run a game with level 3.
 ```
 java Ass5Game 1 3 2 1 9 1 bla 3 4 3
 ```
-will run a game with the levels 1, 3, 2, 1, 1, 3, 4, 4.
+will run a game with the levels 1, 3, 2, 1, 1, 3, 4, 3.
 
 Your game should behave similar to the following example: [ass5example.jar](ass5/ass5example.jar). In order to run the example, download it to your computer, and then type (at the console) `java -jar ass5example.jar`.
 
