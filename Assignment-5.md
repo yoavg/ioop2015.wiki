@@ -1,4 +1,4 @@
-Due date: Sunday, 11 May, 23:59.
+Due date: extended: Thursday, 15 May, 23:59.
 
 # Block Removal, Lives, Scores and Multiple Levels
 
