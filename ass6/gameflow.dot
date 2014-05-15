@@ -6,19 +6,19 @@ game [label="Game"] ;
 gameOver [label="Game Over"] ;
 youWin [label="You Win"] ;
 pause [label="Pause" ]
-enterScores [label="New High Score"] ;
+enterScores [label="High Score Dialog"] ;
 
 menu -> quit  [label="'q'" ];
 menu -> game  [label="'s'"] ;
 menu -> scores [label="'h'"]  ;
-scores -> menu ;
+scores -> menu [label="space"] ;
 game -> gameOver ;
 game -> youWin ;
-gameOver -> enterScores;
-youWin -> enterScores;
+gameOver -> enterScores [label="space"];
+youWin -> enterScores [label="space"];
 enterScores -> scores;
-game -> pause [label="'p'"]
-pause -> game ;
-gameOver -> scores ;
-youWin -> scores ;
+game -> pause [label="'p'"];
+pause -> game [label="space"];
+gameOver -> scores [label="space"];
+youWin -> scores [label="space"];
 }
