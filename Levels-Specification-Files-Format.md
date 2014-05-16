@@ -139,7 +139,7 @@ Within the block layout, each line (non empty) specifies one row of blocks, from
 A line with only spacer(s) means an empty row. 
 Within each line, each character corresponds to either a block or an horizontal space, as defined in the blocks definition file.
 
-** A note on file locations **
+**A note on file locations**
 All the file names specified in the level specification and block definition files are relative to the class path. The reason we want them to be relative to the class path is that later we will be able to read the files from inside a `jar`, something we can not do with regular File references.
 
 To get an input stream relative to the class path, use the following:
