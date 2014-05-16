@@ -113,7 +113,7 @@ ggggggggggggggg
 END_BLOCKS
 END_LEVEL
 ```
-####jungle_block_definitions.txt
+####arrows_block_definitions.txt
 ```
 # default values for blocks
 default height:25 width:50 stroke:color(black) hit_points:1
@@ -165,7 +165,7 @@ ccccccccccccccc
 END_BLOCKS
 END_LEVEL
 ```
-####jungle_block_definitions.txt
+####final_four_block_definitions.txt
 ```
 # default values for blocks
 default height:25 width:50 stroke:color(black) hit_points:1
