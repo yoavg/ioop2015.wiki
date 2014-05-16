@@ -1,4 +1,3 @@
-
 ## Example 1: Square Moon
 
 ### Overview
@@ -83,7 +82,7 @@ sdef symbol:- width:50
 ## Example 3: Retro Arrows
 
 #### Overview
-This examples demonstrates the use of many types of blocks and a complex layout.
+This examples demonstrates the use of many types of blocks, a complex layout and multiple balls.
 
 ####level_definition.txt
 ```
