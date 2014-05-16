@@ -73,8 +73,6 @@ gui.show(d);
 The file contains a sequence of level specifications.
 Each level specification begins with the line `START_LEVEL`
 and ends with the line `END_LEVEL`.
-All lines before `START_LEVEL` or between `END_LEVEL` and `START_LEVEL`
-are ignored.
 
 Below is an example of a levels information file with two levels.
 
@@ -82,12 +80,14 @@ Below is an example of a levels information file with two levels.
 ```
 START_LEVEL
 level_name:first level
-ball_velocities:3,90 4,75 9,105
-background type:image file:image1.png
-paddle_speed:10
-paddle_width:50
-block_definitions:blocks.def
-row_height:20
+ball_velocities:45,200 -45,200 0,300
+background:image(image1.png)
+paddle_speed:650
+paddle_width:160
+block_definitions:blocks1.txt
+blocks_start_x:25
+blocks_start_y:80
+row_height:25
 num_blocks:10
 START_BLOCKS
 *
@@ -97,12 +97,16 @@ END_BLOCKS
 END_LEVEL
 
 START_LEVEL
-background type:image file:image2.png
-ball_velocities:3,90
+background:color(red)
+ball_velocities:90,400
 level_name:second level
-paddle_speed:10
-paddle_width:40
-block_definitions:blocks.def
+paddle_speed:450
+paddle_width:240
+block_definitions:blocks2.txt
+blocks_start_x:25
+blocks_start_y:80
+row_height:50
+num_blocks:5
 START_BLOCKS
 *
 *
@@ -111,35 +115,46 @@ nnn****nnn
 *
 bbbbbbbbbb
 END_BLOCKS
-row_height:20
-num_blocks:5
 END_LEVEL
-
 ```
 
 Each level includes the following fields, as well as a BLOCKS section, which will be described below. 
 
 * `level_name` specified the name of the level.
-* `ball_velocities` specified the ball velocities. This field is a space-separated list of items, each item is of the form `s,a` where `s` is the speed and `a` is the angle.
-* `background` specifies the level's background. The background field has several additional properties. The `type` property specified the type of background, and can be either `image` or `fill`. If the type is `image`, an extra `file` property will specify a filename containing an image to be used as the background (the filename is relative to the @@@). If the type is `fill`, an extra `color` property will specify the background color to use for the level. The color specification is the same as in the blocks definitions file.
+* `ball_velocities` specified the ball velocities. This field is a space-separated list of items, each item is of the form `a,s` where `s` is the speed and `a` is the angle.
+* `background` specifies the level's background. The format of its value is exactly the same as for the `fill` property when defining a block so it support the two color formats and the image format.
 * `paddle speed` specifies the paddle speed.
 * `paddle width` specifies the paddle width.
-* `block_definitions` specifies the file from which block definitions are read. The filename is relative to @@@.
-* `row_height` the blocks are arranged in equally-spaced rows. Row 0 is the top of the screen, Row 1 is below it, and so on.  This field specifies the number of pixels in each row.
+* `block_definitions` specifies the file from which block definitions are read.
+* `blocks_start_x` the blocks layout horizontal starting point, or the `x` value of the first block in every column.
+* `blocks_start_y` the block layout vertical starting point, or the `y` value of the blocks on the first row.
+* `row_height` the blocks are arranged in equally-spaced rows. This field specifies the number of pixels in each row. If first row `y` value is 50 (`blocks_start_y:50`), the second row will be located at `50` + the value of row_height. (Notice that we can have blocks with bigger or smaller values of height, you don't need to do any special treatment for this scenario)
 * `num_blocks` the number of blocks that need to be destroyed in order to pass this level.
 
-The fields can appear in any order. Extra fields are possible and should be ignored. Missing fields are a problem. In case of a missing field, your program recognize the error, write an informative error message, and terminate.
+The fields can appear in any order. Missing fields are a problem. In case of a missing field, your program should recognize the error and fail the parsing process.
 
-The **block layout** starts with a `START_BLOCKS` line and ends with an `END_BLOCKS` line.
-Within the block layout, each line specifies one row of blocks, from row 0 downwards.
-A blank line means an empty row. Within each line, each character corresponds to either a block or an horizontal space, as defined in the blocks definition file.
+The **block layout** starts with a `START_BLOCKS` line and ends with an `END_BLOCKS` line. 
+It will always appear at the end of the level information. 
+Within the block layout, each line (non empty) specifies one row of blocks, from row 0 downwards.
+A line with only spacer(s) means an empty row. 
+Within each line, each character corresponds to either a block or an horizontal space, as defined in the blocks definition file.
 
 ** A note on file locations **
-All the filenames specified in the level specification and block definition files are relative to the location of the level specification file.
-So for example, if your level specification file is in the file `/home/user/somedir/levelspec`, and it points to a file called `images/image1.png` then the file should be read from `/home/user/somedir/images/image1.png`.
+All the file names specified in the level specification and block definition files are relative to the class path. The reason we want them to be relative to the class path is that later we will be able to read the files from inside a `jar`, something we can not do with regular File references.
 
-@@@NOTE The location of the level-spec file will be relative to the classpath.
+To get an input stream relative to the class path, use the following:
+```java
+InputStream is = ClassLoader.getSystemClassLoader().getResourceAsStream("image.png");
+```
+
+The idea is to keep a folder with files(definitions and images) and then add that folder to the class path when running the JVM:
+
+'''
+java -cp bin:resources ... 
+'''
+
+If you don't add the resources folder to you class path you wont be able to load them with the command from above.
 
 **Example specification:**
 
-You can find the examples: [[Level-Specification-examples]]
+Complete examples can be found here: [[Level-Specification-examples]]
