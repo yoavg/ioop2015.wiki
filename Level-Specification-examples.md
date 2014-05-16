@@ -1,7 +1,7 @@
 ## Example 1: Square Moon
 
 ### Overview
-This examples demonstates using background image and a single block with 3 hitpoints and diffrent colors for every amount of hitpoints left.
+This examples demonstates using background image and a single block type (no border) with 3 hitpoints and diffrent colors for every amount of hitpoints left.
 
 ####level_definition.txt
 ```
