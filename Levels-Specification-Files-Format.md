@@ -14,7 +14,7 @@ default height:20
 # block definitions
 bdef symbol:a width:20 hit_points:1 fill:color(RGB(10,10,10)) stroke:color(black)
 bdef symbol:b width:20 hit_points:2 fill:color(RGB(10,10,10)) 
-bdef symbol:c width:20 hit_points:3 fill:color(red) fill-2:color(cyan) stroke-2(blue)
+bdef symbol:c width:20 hit_points:3 fill:color(red) fill-2:color(cyan) stroke-2:color(blue)
 bdef symbol:n width:20 hit_points:4 fill:image(filename.png) stroke:color(black)
 
 # spacers definitions
