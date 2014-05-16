@@ -187,3 +187,8 @@ sdef symbol:- width:50
 ####Screenshot
 ![Screenshot](ass6/final_four.png)
 
+
+### Resource pack
+
+The resource pack used for the examples can be downloaded: [examples-resources.zip](ass6/examples-resources.zip)
+

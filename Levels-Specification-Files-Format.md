@@ -148,10 +148,9 @@ InputStream is = ClassLoader.getSystemClassLoader().getResourceAsStream("image.p
 ```
 
 The idea is to keep a folder with files(definitions and images) and then add that folder to the class path when running the JVM:
-
-'''
+```
 java -cp bin:resources ... 
-'''
+```
 
 If you don't add the resources folder to you class path you wont be able to load them with the command from above.
 
