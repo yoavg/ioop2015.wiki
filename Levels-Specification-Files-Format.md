@@ -1,47 +1,52 @@
+### General
+In both block definition and level definitions files you should ignore empty lines and lines that start with `#` (used to write comments). 
+
 ### Block Definitions File Format
 
 The block definitions file maps characters to spacing elements or block-information.
-
-Blank lines and lines starting with `#` are ignored.
 
 An example of a block definitions file is given below. An explanation follows.
 
 ```
 # default values for blocks
-default height:20 stroke:color(black)
+default height:20 
 
 # block definitions
-bdef symbol:a width:20 hit_points:1 fill:color(RGB(10,10,10)) stroke:none
-bdef symbol:b width:20 hit_points:2 fill:color(RGB(10,10,10))
-bdef symbol:c width:20 hit_points:3 fill:color(red)
-bdef symbol:n width:20 hit_points:4 fill:image(filename.png)
+bdef symbol:a width:20 hit_points:1 fill:color(RGB(10,10,10)) stroke:color(black)
+bdef symbol:b width:20 hit_points:2 fill:color(RGB(10,10,10)) 
+bdef symbol:c width:20 hit_points:3 fill:color(red) fill-2:color(cyan) stroke-2(blue)
+bdef symbol:n width:20 hit_points:4 fill:image(filename.png) stroke:color(black)
 
 # spacers definitions
 sdef symbol:* width:20
 sdef symbol:^ width:10
 ```
 
-We have four type of lines in the file:
+We have four types of lines in the file:
 
 * **comments or blanks** lines are ignored.
-* **block definitions** lines begin with the token `bdef`, followed by a list of properties.
+* **block definitions** lines begin with the token `bdef`, followed by a space-separated list of properties. Each property has the form `key:value`.
 * **default values** lines begin with the token `default`, followed by a space-separated list of properties. Each property has the form `key:value`. There is a single line of this type.
-* **spacer definitions** lines begin with the token `sdef`, followed by a list of properties. 
+* **spacer definitions** lines begin with the token `sdef`, followed by a space-separated list of properties. Each property has the form `key:value`
 
 Each block definition has the following properties:
 * `symbol`: the character which is used to represent the block type in the levels-information file. Must be a single character.
 * `height`: the height of the block, in pixels.  Must be positive integer.
-* `width`: the width of the block, in pixes. Must be a positive integer.
+* `width`: the width of the block, in pixels. Must be a positive integer.
 * `hit_points`: number of hit-points of the block. Must be a positive integer.
-* `fill`: the appearance of the block. The value of this field can have the following forms:
-   * `color(colorname)`, where `colorname` is one of `black, blue, cyan, gray, green, orange, pink, red, white, yellow`. The block should be filled with the specified color.
-   * color(RGB(x,y,z)), where `x`, `y`, `z` are integers. The block should have the `RGB` color specified by the given `x`, `y` and `z` components.
-   * image(filaneme.png), where `filename.png` is the name of a file. In this case, the blocks appearance should be taken from the given file.
-* `fill-k`: if the number of hit-points for a block is > 1, we can specify a different appearance for each number of remaining hit-points.  In this case, `fill-3` will be the fill to use when the block has 3 hit-points.  If a fill for hit-point number `i` is not explicitly specified, the `fill` should be used instead.
+* `fill`: The block should be filled using one of the following value formats:
+   * `color(colorname)`, where `colorname` is one of `black, blue, cyan, gray, lightGray, green, orange, pink, red, white, yellow`. The colors correspond to the static public fields that are found on the `Color` class.
+   * `color(RGB(x,y,z))`, where `x`, `y`, `z` are integers. The block should have the `RGB` color specified by the given `x`, `y` and `z` components.
+   * `image(filaneme.png)`, where `filename.png` is the name of a file. In this case, the blocks appearance should be taken from the given file. (The image is loaded at the position of the block, no resizing or clipping is required, it's assumed the image size matches the size of the definition)
+* `fill-k`: if the number of hit-points for a block is > 1, we can specify a different appearance for each number of remaining hit-points.  In this case, `fill-2` will be the fill to use when the block has 2 hit-points.  If a fill for hit-point number `i` is not explicitly specified, the `fill` should be used instead.
+* `stroke`: The blocks border should be drawn using one of the following value formats (if this property is missing, no border should be drawn):
+    * `color(colorname)`, see definition above (same as with fill).
+    * `color(RGB(x,y,z))`, see definition above (same as with fill).
+* `stroke-k`: Exactly the same idea as `fill-k` only for drawing different borders for different hit points.
 
-A block is defined on a `bdef` line. Each `bdef` line specifies one block type, and lists its properties. Some properties may be missing. In this case, their values are taken from the `default` line. If a property does not appear on either the `bdef` or the `default` line, it is an error condition.
+A block is defined on a `bdef` line. Each `bdef` line specifies one block type, and lists its properties. Some properties may be missing. In this case, their values are taken from the `default` line. If a required property is defined and there is no default for it the parsing process should fail.
 
-A spacer-definition line has two properties:
+A spacer-definition line has two properties (it does not inherit default definitions):
 * `symbol`: the character which is used to represent the space-type in the levels-information file. Must be a single character.
 * `width`: the width of the spacing element in pixels. Must be a positive integer.
 
