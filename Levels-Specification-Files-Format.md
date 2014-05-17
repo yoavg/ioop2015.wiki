@@ -42,7 +42,6 @@ Each block definition has the following properties:
 * `stroke`: The blocks border should be drawn using one of the following value formats (if this property is missing, no border should be drawn):
     * `color(colorname)`, see definition above (same as with fill).
     * `color(RGB(x,y,z))`, see definition above (same as with fill).
-* `stroke-k`: Exactly the same idea as `fill-k` only for drawing different borders for different hit points.
 
 A block is defined on a `bdef` line. Each `bdef` line specifies one block type, and lists its properties. Some properties may be missing. In this case, their values are taken from the `default` line. If a required property is defined and there is no default for it the parsing process should fail.
 
