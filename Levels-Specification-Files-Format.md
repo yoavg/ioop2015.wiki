@@ -38,7 +38,7 @@ Each block definition has the following properties:
    * `color(colorname)`, where `colorname` is one of `black, blue, cyan, gray, lightGray, green, orange, pink, red, white, yellow`. The colors correspond to the static public fields that are found on the `Color` class.
    * `color(RGB(x,y,z))`, where `x`, `y`, `z` are integers. The block should have the `RGB` color specified by the given `x`, `y` and `z` components.
    * `image(filaneme.png)`, where `filename.png` is the name of a file. In this case, the blocks appearance should be taken from the given file. (The image is loaded at the position of the block, no resizing or clipping is required, it's assumed the image size matches the size of the definition)
-* `fill-k`: if the number of hit-points for a block is > 1, we can specify a different appearance for each number of remaining hit-points.  In this case, `fill-2` will be the fill to use when the block has 2 hit-points.  If a fill for hit-point number `i` is not explicitly specified, the `fill` should be used instead.
+* `fill-k`: if the number of hit-points for a block is > 1, we can specify a different appearance for each number of remaining hit-points.  In this case, `fill-2` will be the fill to use when the block has 2 hit-points.  If a fill for hit-point number `i` is not explicitly specified, the `fill` should be used instead. (fill-1 is also legal and should be supported)
 * `stroke`: The blocks border should be drawn using one of the following value formats (if this property is missing, no border should be drawn):
     * `color(colorname)`, see definition above (same as with fill).
     * `color(RGB(x,y,z))`, see definition above (same as with fill).
