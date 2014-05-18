@@ -139,19 +139,19 @@ A line with only spacer(s) means an empty row.
 Within each line, each character corresponds to either a block or an horizontal space, as defined in the blocks definition file.
 
 **A note on file locations**
-All the file names specified in the level specification and block definition files are relative to the class path. The reason we want them to be relative to the class path is that later we will be able to read the files from inside a `jar`, something we can not do with regular File references.
+All the file names specified in the levels and block definition files should be relative to the class path. The reason we want them to be relative to the class path is that later we will be able to read the files from inside a `jar`, something we can not do with regular File references.
 
-To get an input stream relative to the class path, use the following:
+To get an input stream relative to the class path (even if it's inside a `jar`), use the following:
 ```java
 InputStream is = ClassLoader.getSystemClassLoader().getResourceAsStream("image.png");
 ```
 
 The idea is to keep a folder with files(definitions and images) and then add that folder to the class path when running the JVM:
 ```
-java -cp bin:resources ... 
+java -cp bin:**resources** ... 
 ```
 
-If you don't add the resources folder to you class path you wont be able to load them with the command from above.
+If you don't add the `resources` folder to you class path you wont be able to load them with the command from above.
 
 **Example specification:**
 
