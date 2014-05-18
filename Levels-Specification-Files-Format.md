@@ -97,7 +97,7 @@ END_LEVEL
 
 START_LEVEL
 background:color(red)
-ball_velocities:90,400
+ball_velocities:30,400
 level_name:second level
 paddle_speed:450
 paddle_width:240
