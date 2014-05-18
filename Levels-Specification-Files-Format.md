@@ -26,7 +26,7 @@ We have four types of lines in the file:
 
 * **comments or blanks** lines are ignored.
 * **block definitions** lines begin with the token `bdef`, followed by a space-separated list of properties. Each property has the form `key:value`.
-* **default values** lines begin with the token `default`, followed by a space-separated list of properties. Each property has the form `key:value`. There is a single line of this type.
+* **default values** a single line beginning with the token `default`, followed by a space-separated list of properties. Each property has the form `key:value`. You can assume that if it exists it will be above the `bdef` lines.
 * **spacer definitions** lines begin with the token `sdef`, followed by a space-separated list of properties. Each property has the form `key:value`
 
 Each block definition has the following properties:
