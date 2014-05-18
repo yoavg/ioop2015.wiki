@@ -121,7 +121,7 @@ Each level includes the following fields, as well as a BLOCKS section, which wil
 
 * `level_name` specified the name of the level.
 * `ball_velocities` specified the ball velocities. This field is a space-separated list of items, each item is of the form `a,s` where `s` is the speed and `a` is the angle.
-* `background` specifies the level's background. The format of its value is exactly the same as for the `fill` property when defining a block so it support the two color formats and the image format.
+* `background` specifies the level's background. The format of its value is exactly the same as for the `fill` property when defining a block so it should support the two color formats and the image format.
 * `paddle speed` specifies the paddle speed.
 * `paddle width` specifies the paddle width.
 * `block_definitions` specifies the file from which block definitions are read.
