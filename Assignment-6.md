@@ -95,7 +95,7 @@ class HighScoresTable {
 
 ```java
 public class ScoreInfo {
-   public PlayerInfo(String name, int score) { }
+   public ScoreInfo(String name, int score) { }
    public String getName() { }
    public int getScore() { }
 }
