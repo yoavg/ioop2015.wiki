@@ -1,5 +1,5 @@
 ### General
-In both block definition and level definitions files you should ignore empty lines and lines that start with `#` (used to write comments). 
+In both block and level definition files you should ignore empty lines and lines that start with `#` (used to write comments). 
 
 ### Block Definitions File Format
 
