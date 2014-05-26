@@ -502,7 +502,7 @@ You will also need a `BlocksDefinitionReader` class, that will be in charge of r
 ```java
 public class BlocksDefinitionReader {
 
-   public BlocksFromSymbolsFactory fromReader(java.io.Reader reader) {
+   public static BlocksFromSymbolsFactory fromReader(java.io.Reader reader) {
       // ...
    }
 }
