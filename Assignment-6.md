@@ -313,7 +313,7 @@ public interface Task<T> {
 For example, we can have a `ShowHiScoresTask`:
 ```java
 public class ShowHiScoresTask implements Task<Void> {
-   public ShowHiScoresTask(AnimationRunner runner, HighScoresAnimation scores) {
+   public ShowHiScoresTask(AnimationRunner runner, Animation highScoresAnimation) {
       this.runner = runner;
       this.scores = scores;
    }
@@ -348,6 +348,8 @@ while (true) {
    // wait for user selection
    Task<Void> task = menu.getStatus();
    task.run();
+
+   ...
 }
 ```
 
