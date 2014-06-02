@@ -15,6 +15,12 @@ Unlike the previous assignments in which we directed you in every step of the wa
 
 You are expected to implement a game with the same functionality as the game in this example [jar](ass7/space-invaders.jar) file.
 
+To run:
+```
+java -jar space-invaders.jar
+```
+
+
 **Specifically**:
 
 * There is a player controlled space-ship that moves left and right at the bottom of the screen.
