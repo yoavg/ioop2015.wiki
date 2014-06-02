@@ -21,7 +21,7 @@ You are expected to implement a game with the same functionality as the game in 
 * Above the space-ship, there are "shields" that are slowly destroyed when they got shot.
 * Above the shields, there are aliens.
    * The aliens move in a group.
-   * When the group hits the left or right side of the screen, the aliens in the group (a) go down; (b) change direction; and (c) increase their speed by @@@.  The group is considered to hit the side of the screen when the left-most (or right-most) alien in the group hits the side of the screen.
+   * When the group hits the left or right side of the screen, the aliens in the group (a) go down; (b) change direction; and (c) increase their speed by 10%.  The group is considered to hit the side of the screen when the left-most (or right-most) alien in the group hits the side of the screen.
    * When the lowest alien in the group reaches the height of the shields (or where the shields were, if all shields are destroyed), the player loses a life, and the level restarts.
 * Aliens can shoot bullets. 
     * When the bullet hits the shield, it puts a small hole in it. When the bullet hits the space-ship, the player dies (and, if the player has life left, the game continues from the same aliens position).
@@ -29,9 +29,9 @@ You are expected to implement a game with the same functionality as the game in 
 * The player can also shoot bullets. When the bullets hit the shields, it puts a small hole in them. When the bullet hits an alien, the alien dies.
     * **The player can only shoot a bullet every @@@ seconds**
 * When all the aliens die, the player wins.
-* The player starts the game with @@@ lives.
+* The player starts the game with 3 lives.
 * Scoring:
-  * Each alien is worth @@ points.
+  * Each alien is worth 100 points.
 
 * Levels:
    * ??
