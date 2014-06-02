@@ -27,7 +27,7 @@ You are expected to implement a game with the same functionality as the game in 
     * When the bullet hits the shield, it puts a small hole in it. When the bullet hits the space-ship, the player looses a life.
     * Every 0.5 seconds a random column of aliens is chosen to shoot, the lowest alien on that column will release a shot. 
 * When the player looses a life, the aliens reset their position back to the top, returning to their original speed (shields remain unchanged).
-* The player can also shoot bullets. When the bullets hit the shields, it puts a small hole in them. When the bullet hits an alien, the alien dies.
+* The player can also shoot bullets (pressing or holding the 'space' button). When the bullets hit the shields, it puts a small hole in them. When the bullet hits an alien, the alien dies.
     * **The player can only shoot a bullet every 0.35 seconds**
 * When all the aliens die, the player wins.
 * The player starts the game with 3 lives.
