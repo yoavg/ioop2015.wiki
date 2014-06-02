@@ -43,6 +43,10 @@ java -jar space-invaders.jar
 * Levels:
    * Each level is the same except for different initial speed of the aliens. Each level the speed will increase to make the game more challenging. 
    * There is an infinite amount of levels so the game will only end by the player loosing. 
+* Other:
+   * We expect there to be a menu similar to the last Arkanoid version we implemented (the only difference is that there will be no choice of level sets).
+   * Highscore tracking should also work just like the last Arkanoid version we implemented.
+
 
 ## Hints
 
