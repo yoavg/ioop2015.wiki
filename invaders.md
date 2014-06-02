@@ -35,7 +35,7 @@ You are expected to implement a game with the same functionality as the game in 
   * Each alien is worth 100 points.
 
 * Levels:
-   * Each level is the same except for different initial speed of the aliens.
+   * Each level is the same except for different initial speed of the aliens. Each level the speed will increase to make the game more challenging. 
    * There is an infinite amount of levels so the game will only end by the player loosing. 
 
 ## Hints
@@ -46,6 +46,12 @@ You are expected to implement a game with the same functionality as the game in 
 
 * Aliens move in a group. Consider creating a new class (or more than one) to coordinate the group's movement.
 
+* The aliens layout
+  * Each aliens size is 40 by 30 pixels.
+  * There are 10 columns and 5 rows of aliens.
+  * There is a 10 pixel gap between the rows and the columns.
+  * You can use this [graphic](ass7/enemy.png) or create one yourself.
+  
 ## What to submit:
 
 @@@@
