@@ -57,11 +57,11 @@ java -jar space-invaders.jar
 
 * Aliens move in a group. Consider creating a new class (or more than one) to coordinate the group's movement.
 
-* The aliens layout
+* The aliens and their formation:
   * Each aliens size is 40 by 30 pixels.
   * There are 10 columns and 5 rows of aliens.
   * There is a 10 pixel gap between the rows and the columns.
-  * You can use [this](ass7/enemy.png) image for the aliens or create one yourself.
+  * You can use [this image](ass7/enemy.png) for the aliens or create one yourself.
   
 ## What to submit:
 
