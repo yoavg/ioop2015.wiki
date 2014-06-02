@@ -7,7 +7,7 @@ However, rather than adding features to the nice game we have, we will implement
 
 We will be implementing a version of the classic 80s game [Space Invaders](http://en.wikipedia.org/wiki/Space_Invaders).
 
-![space invaders](ass7/space-invaders.jpg)
+![space invaders](ass7/space-invaders.jpg) @@some picture of the space-invaders game@@
 
 Unlike the previous assignments in which we directed you in every step of the way, in this assignment you are on your own in terms of design. We only provide the requirements, and a few hints below.
 
@@ -15,9 +15,9 @@ Unlike the previous assignments in which we directed you in every step of the wa
 
 You are expected to implement a game with the same functionality as the game in this example [jar](ass7/space-invaders.jar) file.
 
-Specifically:
+**Specifically**:
 
-* There is a space-ship that moves left and right at the bottom of the strings.
+* There is a space-ship that moves left and right at the bottom of the screen.
 * Above the space-ship, there are "shields" that are slowly destroyed when they got shot.
 * Above the shields, there are aliens.
    * The aliens move in a group.
@@ -29,7 +29,7 @@ Specifically:
 * The player can also shoot bullets. When the bullets hit the shields, it puts a small hole in them. When the bullet hits an alien, the alien dies.
     * The player can only shoot a bullet every @@@ seconds.
 * When all the aliens die, the player wins.
-
+* The player starts the game with @@@ lives.
 * Scoring:
   * Each alien is worth @@ points.
 
@@ -40,7 +40,7 @@ Specifically:
 
 * You can re-use many of the classes you wrote for the Arkanoid game, without changing their code.
 
-* Think of what can be a block. Remember that blocks can be very small.
+* In particular, you can reuse the blocks, balls and notification mechanisms. Think of what game elements can be blocks. Remember that blocks can be very small.
 
 * Aliens move in a group. Consider creating a new class (or more than one) to coordinate the group's movement.
 
