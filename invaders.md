@@ -26,9 +26,9 @@ java -jar space-invaders.jar
 * There is a player controlled space-ship that moves left and right at the bottom of the screen.
 * Above the space-ship, there are "shields" that are slowly destroyed when they are shot.
 * Above the shields, there are aliens.
-   * The aliens move in a group.
-   * When the group hits the left or right side of the screen, the aliens in the group (a) go down; (b) change direction; and (c) increase their speed by 10%.  The group is considered to hit the side of the screen when the left-most (or right-most) alien in the group hits the side of the screen.
-   * When the lowest alien in the group reaches the height of the shields (or where the shields were, if all shields are destroyed), the player looses a life.
+   * The aliens move in a formation.
+   * When the formation hits the left or right side of the screen, the aliens in the formation (a) go down; (b) change direction; and (c) increase their speed by 10%.  The formation is considered to hit the side of the screen when the left-most (or right-most) alien in the formation hits the side of the screen.
+   * When the lowest alien in the formation reaches the height of the shields (or where the shields were, if all shields are destroyed), the player looses a life.
 * Aliens can shoot bullets. 
     * When the bullet hits the shield, it puts a small hole in it. When the bullet hits the space-ship, the player looses a life.
     * Every 0.5 seconds a random column of aliens is chosen to shoot, the lowest alien on that column will release a shot. 
