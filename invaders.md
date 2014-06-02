@@ -40,7 +40,7 @@ You are expected to implement a game with the same functionality as the game in 
 
 * You can re-use many of the classes you wrote for the Arkanoid game, without changing their code.
 
-* In particular, you can reuse the blocks, balls and notification mechanisms. Think of what game elements can be blocks. Remember that blocks can be very small.
+* In particular, you can reuse the blocks, balls, sprites and notification mechanisms. Think of what game elements can be blocks. Remember that blocks can be very small.
 
 * Aliens move in a group. Consider creating a new class (or more than one) to coordinate the group's movement.
 
