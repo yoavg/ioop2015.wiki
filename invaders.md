@@ -17,7 +17,7 @@ You are expected to implement a game with the same functionality as the game in 
 
 **Specifically**:
 
-* There is player controlled space-ship that moves left and right at the bottom of the screen.
+* There is a player controlled space-ship that moves left and right at the bottom of the screen.
 * Above the space-ship, there are "shields" that are slowly destroyed when they are shot.
 * Above the shields, there are aliens.
    * The aliens move in a group.
@@ -35,7 +35,8 @@ You are expected to implement a game with the same functionality as the game in 
   * Each alien is worth 100 points.
 
 * Levels:
-   * ??
+   * Each level is the same except for different initial speed of the aliens.
+   * There is an infinite amount of levels so the game will only end by the player loosing. 
 
 ## Hints
 
