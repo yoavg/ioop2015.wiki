@@ -50,8 +50,28 @@ You are expected to implement a game with the same functionality as the game in 
   * Each aliens size is 40 by 30 pixels.
   * There are 10 columns and 5 rows of aliens.
   * There is a 10 pixel gap between the rows and the columns.
-  * You can use this [graphic](ass7/enemy.png) or create one yourself.
+  * You can use [this](ass7/enemy.png) image for the aliens or create one yourself.
   
 ## What to submit:
 
-@@@@
+You need to submit a file called `ass7.zip` containing all the classes and interfaces described above, as well as the resources you used needed to run a complete game.
+
+Your `compile` target should compile all the classes.
+
+Your single `run` target should run the game (without parameters).
+
+Your `jar` target should produce a file called `space-invaders.jar`. We should be able to run your `.jar` file using the command:
+
+```
+java -cp biuoop-1.3.jar -jar space-invaders.jar
+```
+
+The jar file should be created in the same directory as the makefile. To be clear, we should be able to use the following commands to run your code:
+```
+unzip ass7.zip
+make compile
+make jar
+java -cp biuoop-1.3.jar -jar space-invaders.jar
+```
+
+Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
