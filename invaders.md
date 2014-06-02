@@ -54,7 +54,7 @@ You are expected to implement a game with the same functionality as the game in 
   
 ## What to submit:
 
-You need to submit a file called `ass7.zip` containing all the classes and interfaces described above, as well as the resources you used needed to run a complete game.
+You need to submit a file called `ass7.zip` containing everything needed to compile and run your game (source code, resources).
 
 Your `compile` target should compile all the classes.
 
