@@ -13,7 +13,7 @@ Unlike the previous assignments in which we directed you in every step of the wa
 
 ## Requirements
 
-You are expected to implement a game with the same functionality as the game in this example [jar](ass7/space-invaders.jar) file.
+You are expected to implement a game with the same functionality as the game in this [example jar](ass7/space-invaders.jar) file.
 
 To run:
 ```
