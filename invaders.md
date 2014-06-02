@@ -7,7 +7,7 @@ However, rather than adding features to the nice game we have, we will implement
 
 We will be implementing a version of the classic 80s game [Space Invaders](http://en.wikipedia.org/wiki/Space_Invaders).
 
-![space invaders](ass7/screenshot.jpg)
+![space invaders](ass7/screenshot.png)
 
 Unlike the previous assignments in which we directed you in every step of the way, in this assignment you are on your own in terms of design. We only provide the requirements, and a few hints below.
 
