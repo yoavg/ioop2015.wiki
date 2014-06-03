@@ -623,17 +623,18 @@ java -cp biuoop-1.3.jar:ass6game.jar Ass6Game
 ```
 (notice how all the classes are inside the .jar files, but we tell the java command which class to run.)
 
-At the next step you should make the jar self-executable (so that we don't need to specify which class to run, but instead just run:
+At the next step you should make the jar self-executable (so that we don't need to specify which class to run, and that it will know by it self to load the `biuoop-1.3.jar`). we would like to just run:
 
 ```
-java -cp biuoop-1.3.jar -jar ass6game.jar
+java -jar ass6game.jar
 ```
 
-To make the jar self-executable you will need to change the `META-INF/MANIFEST.MF` file generated inside the jar. You will need it to include the property `Main-Class`. This property will specify to the `JVM` what _Main Class_ to execute when using the `java -jar` command. 
+To make the jar self-executable you will need to change the `META-INF/MANIFEST.MF` file generated inside the jar. You will need it to include the property `Main-Class`. This property will specify to the `JVM` what _Main Class_ to execute when using the `java -jar` command. We will also include a `Class-Path` property so that it would automatically know to load `biuoop-1.3.jar` (which will be located in the same directory). 
 
-To add properties to the Manifest you will need to create a file `Mainfest.mf` with a single line:
+To add properties to the Manifest you will need to create a file `Mainfest.mf` with two lines:
 ```
 Main-Class: Ass6Game
+Class-Path: biuoop-1.3.jar
 ```
 
 The `jar` command can be run with the `m` flag, to add properties to the Manifest from the another file, in our case we will use the `Mainfest.mf` we just created. 
@@ -651,7 +652,7 @@ Your single `run` target should run the main in the `Ass6Game` class (without pa
 Your `jar` target should produce a file called `ass6game.jar` as specified in **Part 6**. We should be able to run your `.jar` file using the command:
 
 ```
-java -cp biuoop-1.3.jar -jar ass6game.jar
+java -jar ass6game.jar
 ```
 
 We should also be able to call the main class directly, providing our own level-sets file (remember that all our paths are relative to the class-path so you will need to add another path to the class-path so that the JVM will be able to find your file and the other files it points to):
@@ -665,7 +666,7 @@ The jar file should be created in the same directory as the makefile. To be clea
 unzip ass6.zip
 make compile
 make jar
-java -cp biuoop-1.3.jar -jar ass6game.jar
+java -jar ass6game.jar
 ```
 
 Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
