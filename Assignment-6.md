@@ -315,10 +315,10 @@ For example, we can have a `ShowHiScoresTask`:
 public class ShowHiScoresTask implements Task<Void> {
    public ShowHiScoresTask(AnimationRunner runner, Animation highScoresAnimation) {
       this.runner = runner;
-      this.scores = scores;
+      this.highScoresAnimation = highScoresAnimation;
    }
    public Void run() {
-      this.runner.run(scores);
+      this.runner.run(this.highScoresAnimation);
       return null;
    }
 }
