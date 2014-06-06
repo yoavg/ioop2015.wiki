@@ -74,7 +74,7 @@ Your single `run` target should run the game (without parameters).
 Your `jar` target should produce a file called `space-invaders.jar`. We should be able to run your `.jar` file using the command:
 
 ```
-java -cp biuoop-1.3.jar -jar space-invaders.jar
+java -jar space-invaders.jar
 ```
 
 The jar file should be created in the same directory as the makefile. To be clear, we should be able to use the following commands to run your code:
@@ -82,7 +82,7 @@ The jar file should be created in the same directory as the makefile. To be clea
 unzip ass7.zip
 make compile
 make jar
-java -cp biuoop-1.3.jar -jar space-invaders.jar
+java -jar space-invaders.jar
 ```
 
 Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
