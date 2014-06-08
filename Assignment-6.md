@@ -605,7 +605,7 @@ We want the ability to distribute the game as a single self containing unit, so 
 
 This means that we should be able to run your game using the command:
 ```
-java -cp biuoop-1.3.jar -jar ass6game.jar
+java -jar ass6game.jar
 ```
 
 Jar files are created using the `jar` command.  You can read about it here:
