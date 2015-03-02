@@ -17,4 +17,4 @@ Available [here](https://piazza.com/biu.ac.il/spring2015/oop/resources)
 ### Optional Reading
 
 * [The Java Trail / Tutorials](http://docs.oracle.com/javase/tutorial/reallybigindex.html)
-* [Java Language Specification](materials/jls7.pdf)
+* [Java Language Specification](materials/jls3.pdf)
