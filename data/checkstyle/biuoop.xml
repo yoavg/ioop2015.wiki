@@ -95,6 +95,7 @@
         <!-- Checks for Size Violations.                    -->
         <!-- See http://checkstyle.sf.net/config_sizes.html -->       
         <module name="LineLength">
+            <!-- Line length of 120 instead of the defalult 80 -->
             <property name="max" value="120"/>
         </module>
         <module name="MethodLength"/>
@@ -140,6 +141,7 @@
         <module name="InnerAssignment"/>
         <module name="MissingSwitchDefault"/>
         <module name="RedundantThrows">
+            <!-- Allow Runtime exceptions in throws -->
             <property name="allowUnchecked" value="true"/>
         </module>
         <module name="SimplifyBooleanExpression"/>
