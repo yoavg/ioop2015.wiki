@@ -2,7 +2,7 @@
 
 When working on a large project, especially when the code is shared by many people, it is important to conform to a unified and consistent coding style.
 
-In this course, we require that you conform to the [coding conventions suggested by Sun](http://www.oracle.com/technetwork/java/codeconv-138413.html).
+In this course, we require that you conform to the [coding conventions suggested by Sun](http://www.oracle.com/technetwork/java/codeconventions-150003.pdf).
 All the code that you submit must conform to this coding style.
 
 **IF YOU SUBMIT CODE THST DO NOT FOLLOW THE GUIDELINES, YOUR ASSIGNMENT WILL NOT BE GRADED AND WILL RECEIVE A 0 GRADE**
