@@ -1,3 +1,4 @@
+<!--
 Due Date: April 6, 2014.
 
 # Collision Detection, Paddle and Blocks
@@ -393,3 +394,5 @@ Your `compile` target should compile all the classes.
 Your single `run` target should run the main in the `Ass3Game` class.
 
 Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
+
+-->
