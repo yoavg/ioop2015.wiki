@@ -1,3 +1,4 @@
+<!--
 Due date: April 27, 2014
 
 ## Mathematical Expressions, Automatic Differentiation and Algebraic Simplification
@@ -351,3 +352,4 @@ Same as above, but also submit:
 * Your makefile should include a target called "bonus" that will run your SimplificationDemo class.
  
 
+-->
