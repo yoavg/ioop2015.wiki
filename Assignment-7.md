@@ -1,3 +1,4 @@
+<!--
 deadline: June 22, 2014
 
 # Code Reuse - Space Invaders
@@ -88,3 +89,4 @@ java -jar space-invaders.jar
 ```
 
 Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
+-->
