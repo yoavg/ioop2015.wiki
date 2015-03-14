@@ -1,3 +1,4 @@
+<!--
 Due date: extended: Thursday, 15 May, 23:59.
 
 # Block Removal, Lives, Scores and Multiple Levels
@@ -659,3 +660,4 @@ Your `compile` target should compile all the classes.
 Your single `run` target should run the main in the `Ass5Game` class.
 
 Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
+-->
