@@ -1,6 +1,6 @@
 ## Classes and Objects
 
-This Exercise is not mandatory. You do not need to submit it, and you will not be graded for it. However, you are encouraged to do it as we believe it will improve your understanding of the material.
+This Exercise is not mandatory. *You do not need to submit it, and you will not be graded for it*. However, you are encouraged to do it as we believe it will improve your understanding of the material.
 
 ### Estimating The Quality of the Monte-Carlo Estimation
 
