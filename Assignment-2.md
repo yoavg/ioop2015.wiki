@@ -137,7 +137,7 @@ Compile and run the code using:
 The `-cp` switch is the *class-path*, it tells java to look for classes in the `biuoop-1.4.jar` file and in the current directory (`.`), instead of the default behavior which is to look for classes only in the current directory.
 
 > **Note**: In Windows, the separator in the `-cp` argument is `;` instead of `:`, so your lines should
-> look like: `java -cp biuoop-1.1.jar;. SimpleGuiExample` 
+> look like: `java -cp biuoop-1.4.jar;. SimpleGuiExample` 
 
 Make sure you were able to compile and run this code before you proceed.
 
@@ -339,7 +339,7 @@ ball.setVelocity(v);
 One ball is nice, but a bit boring. We want to see many bouncing balls. In this task, you should create a program called `MultipleBouncingBallsAnimation`.
 This program is invoked from the commandline, and each argument is a size of a Ball:
 ```bash
-> java -cp biuoop-1.1.jar:. MultipleBouncingBallsAnimation 12 2 3 4 2 9
+> java -cp biuoop-1.4.jar:. MultipleBouncingBallsAnimation 12 2 3 4 2 9
 ```
 
 This will create an animation with 6 balls, of sizes 12, 2, 3, 4, 2 and 9 respectively.
