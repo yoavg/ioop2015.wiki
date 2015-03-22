@@ -19,7 +19,7 @@ Compiling like is done above will put the compiled `.class` files alongside the 
 It is sometimes convenient to separate the compiled files from the source files.
 You can use the `-d` switch to tell the compiler to put the class files in a specific folder.
 ```bash
-> java -d ../class *.java
+> javac -d ../class *.java
 ```
 will tell the compiler to create the `.class` files in the `../class` directory.
 
