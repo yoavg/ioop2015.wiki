@@ -86,7 +86,7 @@ You can perform some sanity-checks for your code using our provided [GeometryTes
 
 ### What to submit?
 
-For this part, you need to submit the code for the `Point` and `Line` classes (any any additional classes you may write).
+For this part, you need to submit the code for the `Point` and `Line` classes (and any additional classes you may write).
 You do not need to specify a `run` target in the makefile for this task.
 
 ## Part 2: GUI and Abstract Art
@@ -126,7 +126,7 @@ public class SimpleGuiExample {
   }
 }
 ```
-This code is using [packages](UsingPackages). In particular, it is using the `biuoop` package which we provide, as well as classes from the `java.util.` and `java.awt` packages which are part of the java runtime environment (and are always available).
+This code is using [packages](UsingPackages). In particular, it is using the `biuoop` package which we provide, as well as classes from the `java.util` and `java.awt` packages which are part of the java runtime environment (and are always available).
 
 The `GUI`, `DrawSurface` and `Sleeper` classes belong to the `biuoop` package, which are defined in the [biuoop-1.4.jar](http://www.cs.biu.ac.il/~89-111/biuoop/biuoop-1.4.jar) file. In order to use this code, java needs to know where to look for it. After you download the `biuoop-1.4.jar` file and put it in the directory of the `SimpleGuiExample.java` file,
 Compile and run the code using:
