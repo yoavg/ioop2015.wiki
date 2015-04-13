@@ -30,13 +30,12 @@ Note that you are not required to use packages, but are strongly encouraged to. 
 
 ## Part 1: Speed Control
 
-We said that changes are going to happen, so here is one. Hopefully, your code is well organized, so this change will be relatively easy to accommodate.
+We said that changes are going to happen, so here is one. Hopefully, your code is well organized, so this change will be relatively easy to accommodate.  
 
-A requirement change: currently, the game's speed is tied to the frame-rate (the number of frames shown per second) -- a higher frame-rate means a faster game. We want to decouple the two, so that we will have the same speed regardless of the computers we run on, or the frame-rate we choose.
+A requirement change: currently, the game's speed is tied to the frame-rate (the number of frames shown per second) -- a higher frame-rate means a faster game. We want to decouple the two, so that we will have the same speed regardless of the computers we run on, or the frame-rate we choose.  We want the game to
+stay at the same speed no matter which frame-rate value we pass to the AnimationRunner.  
 
 This requirement entails the following changes to the code:
-
-* The AnimationRunner will receive an `int framesPerSecond` parameter in its constructor. This parameter will specify how many frames should be shown in each second.  This value will affect the waiting period in the animation loop.
 
 * The `timePassed` method of the `Sprite` interface and the `doOneFrame` method of `Animation` will receive an additional parameter: `double dt`. It specifies the amount of seconds passed since the last call, as we will be dealing with speeds that show many frames per second, each invocation will result in a small value for `dt`. For example, in case we set `60` frames per second the `dt` value will be `1/60`.
 
