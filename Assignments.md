@@ -3,3 +3,4 @@
 * [[Assignment 1]]
 * [[Exercise 1]]
 * [[Assignment 2]]
+* [[Assignment 3]]
