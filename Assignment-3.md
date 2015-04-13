@@ -244,6 +244,8 @@ use the sprites collection:
 ```java
 public void run() {
    //...
+   int framesPerSecond = 60;
+   int millisecondsPerFrame = 1000 / framesPerSecond;
    while (true) {
       long startTime = System.currentTimeMillis(); // timing
 
@@ -254,7 +256,7 @@ public void run() {
       
       // timing
       long usedTime = System.currentTimeMillis() - startTime;
-      long milliSecondLeftToSleep = 50 - usedTime;
+      long milliSecondLeftToSleep = millisecondsPerFrame - usedTime;
       if (milliSecondLeftToSleep > 0) {
           sleeper.sleepFor(milliSecondLeftToSleep);
       }
@@ -262,7 +264,9 @@ public void run() {
 }
 ```
 
-Another change from the previous loop are the lines marked as `// timing`. Because we are now doing more work in the loop body, the time it takes to perform the work may be non-negligible. We therefor subtract the time it takes to do the work from the sleep time of 50 milliseconds.
+First, above the loop we set the `framePerSeconds` number to 60 (we want a smooth animations that displays 60 different frames in a second, if possible).  This means that each frame in the animation can last `1000 / framesPerSecond` milliseconds (we keep this in `millisecondsPerFrame`).
+
+Another change from the previous loop are the lines marked as `// timing`. Because we are now doing more work in the loop body, the time it takes to perform the work may be non-negligible. We therefor subtract the time it takes to do the work from the sleep time of `millisecondsPerFrame` milliseconds.
 
 Now let's discuss `initialize`.
 Note that a Ball is just a sprite, but a Block is both
