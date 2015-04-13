@@ -326,7 +326,7 @@ public void playOneTurn() {
       
       gui.show(d);
       long usedTime = System.currentTimeMillis() - startTime;
-      long milliSecondLeftToSleep = 50 - usedTime;
+      long milliSecondLeftToSleep = millisecondsPerFrame - usedTime;
       if (milliSecondLeftToSleep > 0) {
           sleeper.sleepFor(milliSecondLeftToSleep);
       }
@@ -351,7 +351,7 @@ public void playOneTurn() {
       
       gui.show(d);
       long usedTime = System.currentTimeMillis() - startTime;
-      long milliSecondLeftToSleep = 50 - usedTime;
+      long milliSecondLeftToSleep = millisecondsPerFrame - usedTime;
       if (milliSecondLeftToSleep > 0) {
           sleeper.sleepFor(milliSecondLeftToSleep);
       }
@@ -378,8 +378,10 @@ Next, we will put the looping code in its own class, which we will call `Animati
 ```java
 public class AnimationRunner {
    private GUI gui;
+   private int framesPerSecond;
    // ...
    public void run(Animation animation) {
+      int millisecondsPerFrame = ...;
       while (!animation.shouldStop()) {
          long startTime = System.currentTimeMillis(); // timing
          DrawSurface d = gui.getDrawSurface();
@@ -388,7 +390,7 @@ public class AnimationRunner {
          
          gui.show(d);
          long usedTime = System.currentTimeMillis() - startTime;
-         long milliSecondLeftToSleep = 50 - usedTime;
+         long milliSecondLeftToSleep = millisecondsPerFrame - usedTime;
          if (milliSecondLeftToSleep > 0) {
              this.sleeper.sleepFor(milliSecondLeftToSleep);
          }
@@ -397,7 +399,7 @@ public class AnimationRunner {
 }
 ```
 
-The AnimationRunner takes an Animation object and runs it. Now, we implement the task-specific information in the Animation object, and run it using the loop in the AnimationRunner class.
+The AnimationRunner takes an Animation object and runs it. Now, we implement the task-specific information in the Animation object, and run it using the loop in the `AnimationRunner` class. (Note that now the `AnimationRunner` has `framesPerSecond` as a member, which should be set in the constructor. You should use a frame rate of 60 frames per second.)
 
 We can now change the code of the Game class work with the AnimationRunner. We will make Game implement the `Animation` interface, and change `playOneTurn` to use the `AnimationRunner` to drive the Game.
 
