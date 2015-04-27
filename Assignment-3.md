@@ -94,7 +94,7 @@ public interface Collidable {
 }
 ```
 
-So we have an interface, but be cannot create objects out of it! We know that `Block` is going
+So we have an interface, but we cannot create objects out of it! We know that `Block` is going
 to be something we collide into, so let's start there.
 This will be a good time to implement a `Block` class implementing the `Collidable` interface.
 For now, it is enough to implement only these methods, we will add more methods later.
