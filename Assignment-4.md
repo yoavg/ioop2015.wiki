@@ -1,5 +1,4 @@
-<!--
-Due date: April 27, 2014
+Due date: 17 May, 2015.
 
 ## Mathematical Expressions, Automatic Differentiation and Algebraic Simplification
 
@@ -351,5 +350,3 @@ Same as above, but also submit:
 * A file called SimplificationDemo.java with a main that demonstrates your simplification (and prints out pairs of non-simplified and simplified expressions).
 * Your makefile should include a target called "bonus" that will run your SimplificationDemo class.
  
-
--->
