@@ -710,7 +710,7 @@ You need to submit a file called `ass5.zip` containing all the classes and inter
 
 Your `compile` target should compile all the classes.
 
-Your single `run` target should run the main in the `Ass5Game` class (without parameters).
+Your single `run` target should run the main in the `Ass5Game` class (with parameters for running the 4 levels in order).
 
 Your `jar` target should produce a file called `ass5game.jar` as specified in **Part 8**. We should be able to run your `.jar` file using the command:
 
