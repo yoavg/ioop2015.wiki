@@ -1,9 +1,6 @@
-<!--
-Due date: extended: Thursday, 15 May, 23:59.
+Due date: @@@@
 
 # Block Removal, Lives, Scores and Multiple Levels
-
-**IMPORTANT:** For this assignment, we will be using an updated version of the [biuoop](http://u.cs.biu.ac.il/~89-111/biuoop/) package. Make sure to download and use [biuoop-1.2.jar](http://u.cs.biu.ac.il/~89-111/biuoop/biuoop-1.2.jar) instead of the old version (biuoop-1.1.jar).
 
 ## Introduction
 
@@ -23,6 +20,17 @@ We will be adding the following capabilities:
 * a few additional features.
 
 In terms of object-oriented techniques, the main new technique we will be using is the `Listener` pattern (also called `Observer`).  You can also use inheritance if you find use for it.
+
+Finally, in this assignment you will create an executable `jar` file, that will contain your compiled code in a single file instead of spread out over many `.class` files.
+
+## Part 0: Code Organization Into Packages
+
+By this point, your project probably has a non-trivial number of classes.  You may want to organize them into **packages**.  Java packages provide a mechanism of grouping related pieces of code together, and separating less-related ones. For example, in your project you could have separate packages for classes that are related to the geometry primitives (Point, Circle, Rectangle), the collision detection part, the different sprites, and so on.
+
+You can learn more about the Java packaging mechanism [here](http://docs.oracle.com/javase/tutorial/java/package/index.html).
+
+Note that you are not required to use packages, but are strongly encouraged to. Packages are an important tool in organizing your code, and its a good idea to understand them and practice their use.
+
 
 ## Part 1 -- Removing Blocks
 
@@ -654,12 +662,66 @@ You should support pausing with the `p` key and resuming the game with the space
 If you want to make the pause and end-game screens nicer then our examples, feel free to
 do so!
 
-## What to Submit
+## Part 8: Deployment -- creating an executable .jar file.
 
-Submit all the classes and interfaces described above.
+We want the ability to distribute the game as a single self containing unit, so your goal is to create a _self-executing jar_ containing everything you need for the game (except the `biuoop-1.4.jar`).
+
+This means that we should be able to run your game using the command:
+```
+java -jar ass5game.jar
+```
+
+Jar files are created using the `jar` command.  You can read about it here:
+
+[Creating a JAR File](http://docs.oracle.com/javase/tutorial/deployment/jar/build.html)
+
+[Modifying a Manifest File](http://docs.oracle.com/javase/tutorial/deployment/jar/modman.html)
+
+You should create a new Makefile target called `jar` that will produce a jar file with the name `ass5game.jar`, containing all binaries and resources needed for the game to run.
+
+We suggest that you begin by figuring out the command for producing a "regaular" jar file (not self executing).  That is, producing a jar file that can be run like this:
+
+```
+java -cp biuoop-1.4.jar:ass5game.jar Ass6Game
+```
+(notice how all the classes are inside the .jar files, but we tell the java command which class to run.)
+
+At the next step you should make the jar self-executable (so that we don't need to specify which class to run, and that it will know by it self to load the `biuoop-1.4.jar`). we would like to just run:
+
+```
+java -jar ass5game.jar
+```
+
+To make the jar self-executable you will need to change the `META-INF/MANIFEST.MF` file generated inside the jar. You will need it to include the property `Main-Class`. This property will specify to the `JVM` what _Main Class_ to execute when using the `java -jar` command. We will also include a `Class-Path` property so that it would automatically know to load `biuoop-1.4.jar` (which will be located in the same directory). 
+
+To add properties to the Manifest you will need to create a file `Mainfest.mf` with two lines:
+```
+Main-Class: Ass5Game
+Class-Path: biuoop-1.4.jar
+```
+
+The `jar` command can be run with the `m` flag, to add properties to the Manifest from the another file, in our case we will use the `Mainfest.mf` we just created. 
+
+If you get stuck, remember you can open the generated `.jar` file as if it was a `.zip` file. Seeing what was generated may help you understand better what you should change in your command. 
+
+## What to submit
+
+You need to submit a file called `ass5.zip` containing all the classes and interfaces described above.
 
 Your `compile` target should compile all the classes.
-Your single `run` target should run the main in the `Ass5Game` class.
 
-Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
--->
+Your single `run` target should run the main in the `Ass5Game` class (without parameters).
+
+Your `jar` target should produce a file called `ass5game.jar` as specified in **Part 8**. We should be able to run your `.jar` file using the command:
+
+```
+java -jar ass5game.jar
+```
+
+The jar file should be created in the same directory as the makefile. To be clear, we should be able to use the following commands to run your code:
+```
+unzip ass5.zip
+make compile
+make jar
+java -jar ass5game.jar
+```
