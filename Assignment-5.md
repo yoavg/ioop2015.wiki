@@ -31,6 +31,16 @@ You can learn more about the Java packaging mechanism [here](http://docs.oracle.
 
 Note that you are not required to use packages, but are strongly encouraged to. Packages are an important tool in organizing your code, and its a good idea to understand them and practice their use.
 
+When using packages the use of `*.java` in the compilation command is no longer enough. To avoid listing all the java files manually, the compiler provides a way to get the list of files it needs to compile from a file. Combining this together with a handy linux `find` command, creates a way of compiling all files, ignoring the internal structure of our source folder. Here is an example of how the combination of these commands will look:
+
+```sh
+# write into sources.txt, the path to all java files inside src folder and any sub folder it may contain
+find src -name "*.java" > sources.txt
+# compile all files that are listed in sources.txt file
+javac @sources.txt 
+```
+
+Remember that you still need to provide the other compiler flags, relevant to our compilation. 
 
 ## Part 1 -- Removing Blocks
 
