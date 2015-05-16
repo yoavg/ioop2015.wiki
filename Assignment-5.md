@@ -40,7 +40,7 @@ find src -name "*.java" > sources.txt
 javac @sources.txt 
 ```
 
-Remember that you still need to provide the other compiler flags, relevant to our compilation. 
+Remember that you still need to provide the other compiler flags.
 
 ## Part 1 -- Removing Blocks
 
