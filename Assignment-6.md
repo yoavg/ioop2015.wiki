@@ -1,10 +1,8 @@
 <!--
-Due data: ~~Sunday, June 1~~ Tuesday, June 10, 2014 (midnight).
+Due data: XXXday, June XX, 2015 (midnight).
 
 # Java I/O: Reading and Writing Files
 ## High-scores, level-specification files.
-
-**IMPORTANT:** For this assignment, we will be using an updated version of the [biuoop](http://u.cs.biu.ac.il/~89-111/biuoop/) package. Make sure to download and use [biuoop-1.3.jar](http://u.cs.biu.ac.il/~89-111/biuoop/biuoop-1.3.jar) instead of the old version (biuoop-1.2.jar).
 
 ## Introduction
 
@@ -19,14 +17,6 @@ We will also practice a bit of **java generics**, as well as re-organize some of
 Finally, in this assignment you will create an executable jar file, that will contain your compiled code as well as the resources needed for it to run.
 
 As in the previous assignment, we provide you with an example jar file: [ass6example.jar](ass6/ass6example.jar). In order to run the example, download it to your computer, and then type (at the console) `java -jar ass6example.jar`.
-
-## Part 0: Code Organization Into Packages
-
-By this point, your project probably has a non-trivial number of classes.  You may want to organize them into **packages**.  Java packages provide a mechanism of grouping related pieces of code together, and separating less-related ones. For example, in your project you could have separate packages for classes that are related to the geometry primitives (Point, Circle, Rectangle), the collision detection part, the different sprites, the IO code you will write in the current assignment, and so on.
-
-You can learn more about the Java packaging mechanism [here](http://docs.oracle.com/javase/tutorial/java/package/index.html).
-
-Note that you are not required to use packages, but are strongly encouraged to. Packages are an important tool in organizing your code, and its a good idea to understand them and practice their use.
 
 ## Part 1: Speed Control
 
@@ -120,7 +110,7 @@ In order to keep track of game scores, we need to:
 
 * **Create a high-scores table when the game starts.**  If it is the first time we run the game, a high-scores file does not exist, and we create a new table and immediately save it to a file.  In the next time we run the game on the same computer, a file will exist, and so the table will be read from that file.
 
-* **Add a player-name and high-score to the table when the game ends.** When the game ends, check if the player's score entitiles him to be listed on the high-scores table. If it does, ask the player for his name, add his name to the table, and save the table.
+* **Add a player-name and high-score to the table when the game ends.** When the game ends, check if the player's score entitles him to be listed on the high-scores table. If it does, ask the player for his name, add his name to the table, and save the table.
 
 * **Show the high-scores table.** After the game ends, the player either added his name to the table or not, the high-scores table should be shown.
 
@@ -607,39 +597,13 @@ This means that we should be able to run your game using the command:
 ```
 java -jar ass6game.jar
 ```
-
-Jar files are created using the `jar` command.  You can read about it here:
-
-[Creating a JAR File](http://docs.oracle.com/javase/tutorial/deployment/jar/build.html)
-
-[Modifying a Manifest File](http://docs.oracle.com/javase/tutorial/deployment/jar/modman.html)
-
 You should create a new Makefile target called `jar` that will produce a jar file with the name `ass6game.jar`, containing all binaries and resources needed for the game to run.
 
-We suggest that you begin by figuring out the command for producing a "regaular" jar file (not self executing).  That is, producing a jar file that can be run like this:
+You already saw how to create an executable `.jar` file in Assignment 5.
 
-```
-java -cp biuoop-1.3.jar:ass6game.jar Ass6Game
-```
-(notice how all the classes are inside the .jar files, but we tell the java command which class to run.)
-
-At the next step you should make the jar self-executable (so that we don't need to specify which class to run, and that it will know by it self to load the `biuoop-1.3.jar`). we would like to just run:
-
-```
-java -jar ass6game.jar
-```
-
-To make the jar self-executable you will need to change the `META-INF/MANIFEST.MF` file generated inside the jar. You will need it to include the property `Main-Class`. This property will specify to the `JVM` what _Main Class_ to execute when using the `java -jar` command. We will also include a `Class-Path` property so that it would automatically know to load `biuoop-1.3.jar` (which will be located in the same directory). 
-
-To add properties to the Manifest you will need to create a file `Mainfest.mf` with two lines:
-```
-Main-Class: Ass6Game
-Class-Path: biuoop-1.3.jar
-```
-
-The `jar` command can be run with the `m` flag, to add properties to the Manifest from the another file, in our case we will use the `Mainfest.mf` we just created. 
-
-If you get stuck, remember you can open the generated `.jar` file as if it was a `.zip` file. Seeing what was generated may help you understand better what you should change in your command. 
+This time, though, there is an extra catch, as your code needs to read files such as the level definitions and background images, and these files should also be bundled inside the `.jar` file.
+How do we read a file that is not on disk but inside the `.jar` file? Luckily, Java provides a mechanism
+for accessing such files (called "resources") as streams. This is explained in the end of the [[Levels Specification Files Format]] Page.
 
 ## What to submit
 
@@ -670,4 +634,3 @@ java -jar ass6game.jar
 ```
 
 Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
--->
