@@ -1,5 +1,4 @@
-<!--
-Due data: XXXday, June XX, 2015 (midnight).
+Due data: Tuesday, June 16, 2015 (midnight).
 
 # Java I/O: Reading and Writing Files
 ## High-scores, level-specification files.
