@@ -34,7 +34,7 @@ The binary expressions are:
 * `Mul(x,y)` indicating the multiplication of `x` and `y`
 * `Pow(x,y)` indicating raising `x` to the `y` power.
 
-We also have a `Num(4)` expression indicating the number 4.
+We also have a `Num(4)` expression indicating the number and a Var('x') indicating a variable by the name of 'x'.
 
 Assuming we represent each of the atomic expressions as a Class of the same name that take its arguments in the constructor, we can create the expression above
 in java using:
